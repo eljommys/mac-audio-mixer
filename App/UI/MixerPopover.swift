@@ -77,8 +77,18 @@ private struct WelcomeCard: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("Entendido", action: dismiss)
-                .controlSize(.small)
+            HStack {
+                // Una app de barra de menús solo sirve si está en marcha: se ofrece, pero lo decide el usuario.
+                if !LoginItem.shared.isEnabled {
+                    Button("Abrir siempre al iniciar sesión") {
+                        LoginItem.shared.set(true)
+                        dismiss()
+                    }
+                    .keyboardShortcut(.defaultAction)
+                }
+                Button(LoginItem.shared.isEnabled ? "Entendido" : "Ahora no", action: dismiss)
+            }
+            .controlSize(.small)
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -131,30 +141,48 @@ private struct AccessBanner: View {
     }
 }
 
+// MARK: Inicio de sesión
+
+/// Si la app se abre sola al iniciar sesión. Lo decide siempre el usuario.
+@Observable
+final class LoginItem {
+    static let shared = LoginItem()
+    private(set) var isEnabled = SMAppService.mainApp.status == .enabled
+
+    func set(_ enabled: Bool) {
+        do {
+            if enabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            NSLog("Mixer: no se pudo cambiar el inicio de sesión: \(error.localizedDescription)")
+        }
+        refresh()
+    }
+
+    /// El usuario también puede cambiarlo desde Ajustes del Sistema.
+    func refresh() {
+        let enabled = SMAppService.mainApp.status == .enabled
+        if enabled != isEnabled { isEnabled = enabled }
+    }
+}
+
 // MARK: Pie
 
 private struct Footer: View {
-    @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
+    private let loginItem = LoginItem.shared
 
     var body: some View {
         HStack {
             Toggle("Abrir al iniciar sesión", isOn: Binding(
-                get: { launchesAtLogin },
-                set: { enabled in
-                    do {
-                        if enabled {
-                            try SMAppService.mainApp.register()
-                        } else {
-                            try SMAppService.mainApp.unregister()
-                        }
-                    } catch {
-                        NSLog("Mixer: no se pudo cambiar el inicio de sesión: \(error.localizedDescription)")
-                    }
-                    launchesAtLogin = SMAppService.mainApp.status == .enabled
-                }
+                get: { loginItem.isEnabled },
+                set: { loginItem.set($0) }
             ))
             .toggleStyle(.checkbox)
             .font(.callout)
+            .onAppear { loginItem.refresh() }
 
             Spacer()
 
