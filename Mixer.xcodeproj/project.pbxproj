@@ -11,9 +11,12 @@
 		1AF7A6202BB4D6DA3459B990 /* AppSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED3C29D133ECB90F63C83690 /* AppSection.swift */; };
 		22B1B3DE0C0934CB88D78B67 /* SelfTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C0C5EB931EFF4A68953545A /* SelfTest.swift */; };
 		37480AC4C7A154B7965AA350 /* MixerPopover.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB847E170481376E58DA9565 /* MixerPopover.swift */; };
+		45D3604151C0A2B68E78DC7E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C52C4F521D78E7D3BE28276B /* PrivacyInfo.xcprivacy */; };
+		4D60A282E001D9B7CA975051 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8A1EC4ECCC4466D3E01A26BF /* Localizable.xcstrings */; };
 		593E7E51A43C576041AC6AB4 /* DeviceSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BF662437A8F1A85AB7D1EBA /* DeviceSection.swift */; };
 		73FF8BECB93F09C833C3CE55 /* AudioCore in Frameworks */ = {isa = PBXBuildFile; productRef = EA303E1E6BF114AAA6206DE0 /* AudioCore */; };
 		77039DD92C11E65830995592 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32BA3CEE897AE95924D57DB5 /* Controls.swift */; };
+		CBDBA464E755409A383ACAA6 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8C5B47BCD1479BEDF274FDE9 /* InfoPlist.xcstrings */; };
 		CEC542864DE332A5F946FC3E /* MixerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B3D03765AA453A8E7DC725 /* MixerApp.swift */; };
 /* End PBXBuildFile section */
 
@@ -24,8 +27,11 @@
 		6BF662437A8F1A85AB7D1EBA /* DeviceSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceSection.swift; sourceTree = "<group>"; };
 		7495A06ED97CCF3EB67EBC64 /* Mixer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Mixer.entitlements; sourceTree = "<group>"; };
 		7FE5148D9B8460982650E898 /* AudioCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = AudioCore; path = Packages/AudioCore; sourceTree = SOURCE_ROOT; };
+		8A1EC4ECCC4466D3E01A26BF /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		8C5B47BCD1479BEDF274FDE9 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		A0B3D03765AA453A8E7DC725 /* MixerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MixerApp.swift; sourceTree = "<group>"; };
 		B7058C0322655A8BBFD716F4 /* Mixer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mixer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C52C4F521D78E7D3BE28276B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		D5A8461B0586B052755A27C0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		EB847E170481376E58DA9565 /* MixerPopover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MixerPopover.swift; sourceTree = "<group>"; };
 		ED3C29D133ECB90F63C83690 /* AppSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSection.swift; sourceTree = "<group>"; };
@@ -65,8 +71,11 @@
 			children = (
 				3EE699BBE03FB46A09CD7D5C /* Assets.xcassets */,
 				D5A8461B0586B052755A27C0 /* Info.plist */,
+				8C5B47BCD1479BEDF274FDE9 /* InfoPlist.xcstrings */,
+				8A1EC4ECCC4466D3E01A26BF /* Localizable.xcstrings */,
 				7495A06ED97CCF3EB67EBC64 /* Mixer.entitlements */,
 				A0B3D03765AA453A8E7DC725 /* MixerApp.swift */,
+				C52C4F521D78E7D3BE28276B /* PrivacyInfo.xcprivacy */,
 				D57EDF3033529645B5EDFCE5 /* Debug */,
 				A24927E0DD810CFB905D5ED5 /* UI */,
 			);
@@ -143,6 +152,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				en,
 				es,
 			);
 			mainGroup = 03EE8211A8E410C15BFC8AED;
@@ -166,6 +176,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				070DFF1FFC252ADA5F9A1668 /* Assets.xcassets in Resources */,
+				CBDBA464E755409A383ACAA6 /* InfoPlist.xcstrings in Resources */,
+				4D60A282E001D9B7CA975051 /* Localizable.xcstrings in Resources */,
+				45D3604151C0A2B68E78DC7E /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

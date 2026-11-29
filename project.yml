@@ -40,6 +40,8 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Mixer
+        CFBundleDevelopmentRegion: $(DEVELOPMENT_LANGUAGE)
+        ITSAppUsesNonExemptEncryption: false
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSUIElement: true
@@ -51,7 +53,6 @@ targets:
       path: App/Mixer.entitlements
       properties:
         com.apple.security.app-sandbox: true
-        com.apple.security.device.audio-input: true
 
 schemes:
   Mixer:

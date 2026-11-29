@@ -1,3 +1,4 @@
+import AppKit
 import CoreAudio
 import Foundation
 import Observation
@@ -56,6 +57,7 @@ public final class MixerModel {
     @ObservationIgnored private var systemListeners: [HALListener] = []
     @ObservationIgnored private var volumeListeners: [AudioObjectID: [HALListener]] = [:]
     @ObservationIgnored private var timer: Timer?
+    @ObservationIgnored private var wakeObserver: NSObjectProtocol?
 
     // Teclas de volumen: se sigue al dispositivo principal.
     @ObservationIgnored private var primaryVolumeSeen: Float?
@@ -98,6 +100,17 @@ public final class MixerModel {
             HALListener(HAL.system, PropertyAddress(kAudioHardwarePropertyDefaultOutputDevice), handler: devicesChanged),
         ].compactMap { $0 }
 
+        // Tras el reposo los dispositivos agregados pueden quedar parados: se rehacen las cadenas.
+        wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            guard let self else { return }
+            self.engine.apply([])
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+                self?.devicesDidChange()
+            }
+        }
+
         engine.onError = { [weak self] _, message in self?.lastError = message }
         monitor.onChange = { [weak self] in self?.recompute() }
         monitor.start()
@@ -113,6 +126,10 @@ public final class MixerModel {
     public func shutdown() {
         timer?.invalidate()
         timer = nil
+        if let wakeObserver {
+            NSWorkspace.shared.notificationCenter.removeObserver(wakeObserver)
+            self.wakeObserver = nil
+        }
         monitor.stop()
         systemListeners.removeAll()
         volumeListeners.removeAll()
@@ -272,7 +289,19 @@ public final class MixerModel {
         selectedUIDs = selection
     }
 
+    /// Las teclas de volumen mueven la salida por defecto del sistema. Si entre los activos hay
+    /// algún dispositivo con volumen propio, se usa ese como principal para que las teclas funcionen.
+    private func preferPrimaryWithHardwareVolume() {
+        let selected = selectedDevices
+        guard let primary = selected.first, !primary.hasHardwareVolume,
+              let better = selected.first(where: \.hasHardwareVolume) else { return }
+        selectedUIDs.removeAll { $0 == better.uid }
+        selectedUIDs.insert(better.uid, at: 0)
+        makeDefault(better)
+    }
+
     private func selectionDidChange() {
+        preferPrimaryWithHardwareVolume()
         if settings.selectedDevices != selectedUIDs {
             settings.selectedDevices = selectedUIDs
         }
@@ -449,7 +478,9 @@ public final class MixerModel {
             .min()
 
         // Cadenas de audio: solo para lo que hay que modificar.
-        let deviceGains = Dictionary(uniqueKeysWithValues: available.map { ($0.uid, softwareGain(for: $0)) })
+        let deviceGains = Dictionary(
+            available.map { ($0.uid, softwareGain(for: $0)) }, uniquingKeysWith: { first, _ in first }
+        )
         let everythingNeedsProcessing = selected.count > 1 || selected.contains { (deviceGains[$0.uid] ?? 1) != 1 }
 
         var specs: [PipelineSpec] = []

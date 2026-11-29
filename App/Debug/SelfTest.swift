@@ -3,6 +3,7 @@ import AppKit
 import AudioCore
 import CoreAudio
 import Darwin
+import SwiftUI
 
 /// Diagnóstico de desarrollo: comprueba dentro del sandbox las piezas de las que depende la app.
 /// Uso: `Mixer --selftest <pid> [texto del nombre de un segundo dispositivo]`
@@ -15,6 +16,10 @@ enum SelfTest {
     static func run(arguments: [String]) {
         if arguments.first == "autostart" {
             runAutoStart(arguments: Array(arguments.dropFirst()))
+            return
+        }
+        if arguments.first == "update" {
+            runProcessUpdate(arguments: Array(arguments.dropFirst()))
             return
         }
         log("== Mixer selftest ==")
@@ -167,6 +172,100 @@ enum SelfTest {
         for (time, work) in steps {
             DispatchQueue.main.asyncAfter(deadline: .now() + time, execute: work)
         }
+    }
+
+    /// Dibuja la ventana del mezclador fuera de pantalla y la saca por la salida estándar como PNG en base64.
+    /// Uso: `--selftest ui <pid> [texto del nombre de un segundo dispositivo]`
+    static func runInterface(arguments: [String]) {
+        let suite = "com.rackslabs.mixer.selftest"
+        UserDefaults().removePersistentDomain(forName: suite)
+        let model = MixerModel(settings: SettingsStore(defaults: UserDefaults(suiteName: suite)!))
+        model.start()
+        let welcomeSeen = UserDefaults.standard.bool(forKey: Preferences.hasSeenWelcome)
+
+        func snapshot(_ name: String, dark: Bool) {
+            let view = NSHostingView(rootView: MixerPopover(model: model))
+            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 340, height: 400), styleMask: [.borderless], backing: .buffered, defer: false)
+            window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
+            window.backgroundColor = .windowBackgroundColor
+            window.contentView = view
+            view.layoutSubtreeIfNeeded()
+            let size = view.fittingSize
+            window.setContentSize(size)
+            view.frame = NSRect(origin: .zero, size: size)
+            view.layoutSubtreeIfNeeded()
+            view.display()
+            guard let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
+            view.cacheDisplay(in: view.bounds, to: rep)
+            if let png = rep.representation(using: .png, properties: [:]) {
+                log("PNG \(name) \(png.base64EncodedString())")
+            }
+        }
+
+        let pid = arguments.first.flatMap { pid_t($0) } ?? 0
+        let key = AudioProcesses.all().first { $0.pid == pid }.flatMap { AppResolver().identity(for: $0)?.key }
+        let second = arguments.count > 1 ? model.devices.first { $0.device.name.localizedCaseInsensitiveContains(arguments[1]) && !$0.isSelected } : nil
+
+        var clock = 0.0
+        func after(_ seconds: Double, _ work: @escaping () -> Void) {
+            clock += seconds
+            DispatchQueue.main.asyncAfter(deadline: .now() + clock, execute: work)
+        }
+        after(1.0) {
+            UserDefaults.standard.set(false, forKey: Preferences.hasSeenWelcome)
+            snapshot("bienvenida", dark: false)
+            UserDefaults.standard.set(true, forKey: Preferences.hasSeenWelcome)
+        }
+        after(0.3) {
+            if let key { model.setAppVolume(key, 0.6) }
+            if let second { model.toggleSelection(second.id) }
+        }
+        after(2.5) { model.refreshLevels(); snapshot("claro", dark: false); snapshot("oscuro", dark: true) }
+        after(0.3) {
+            if let second { model.toggleSelection(second.id) }
+            if let key { model.setAppVolume(key, 1) }
+        }
+        after(1.0) {
+            model.shutdown()
+            UserDefaults.standard.set(welcomeSeen, forKey: Preferences.hasSeenWelcome)
+            UserDefaults().removePersistentDomain(forName: suite)
+            log("== FIN ==")
+            exit(0)
+        }
+    }
+
+    /// Cambia en caliente los procesos capturados por una cadena.
+    /// Uso: `--selftest update <pid1> <pid2>`
+    private static func runProcessUpdate(arguments: [String]) {
+        let pids = arguments.compactMap { pid_t($0) }
+        let processes = AudioProcesses.all()
+        guard pids.count == 2,
+              let first = processes.first(where: { $0.pid == pids[0] }),
+              let second = processes.first(where: { $0.pid == pids[1] }),
+              let defaultID = Devices.defaultOutputID(),
+              let main = Devices.allOutputs().first(where: { $0.id == defaultID }) else {
+            log("ERROR: faltan procesos o dispositivo")
+            return
+        }
+        func measure(_ pipeline: AppTapPipeline, _ title: String) {
+            Thread.sleep(forTimeInterval: 0.4)
+            _ = pipeline.takePeak()
+            Thread.sleep(forTimeInterval: 0.8)
+            log("\(title): pico=\(pipeline.takePeak())")
+        }
+        do {
+            let pipeline = try AppTapPipeline(name: "update", processObjects: [first.id], outputs: [main])
+            try pipeline.start()
+            measure(pipeline, "solo el primero")
+            log("añadir el segundo -> \(pipeline.updateProcesses([first.id, second.id]))")
+            measure(pipeline, "los dos")
+            log("dejar solo el segundo -> \(pipeline.updateProcesses([second.id]))")
+            measure(pipeline, "solo el segundo")
+            pipeline.stop()
+        } catch {
+            log("ERROR: \(error)")
+        }
+        log("== FIN ==")
     }
 
     /// Mide cuándo empieza a correr la E/S de una app que aún no suena.

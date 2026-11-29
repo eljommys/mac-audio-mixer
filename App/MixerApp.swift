@@ -26,6 +26,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
                 SelfTest.runModel(arguments: Array(arguments.dropFirst()))
                 return
             }
+            if arguments.first == "ui" {
+                SelfTest.runInterface(arguments: Array(arguments.dropFirst()))
+                return
+            }
             DispatchQueue.global(qos: .userInitiated).async {
                 SelfTest.run(arguments: arguments)
                 exit(0)

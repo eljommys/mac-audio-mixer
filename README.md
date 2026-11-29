@@ -1,0 +1,55 @@
+# Mixer
+
+Mezclador de volumen por aplicación para macOS, en la barra de menús.
+
+- Cada app que emite sonido aparece sola en la lista, con su propio volumen y silencio.
+- Cambia de dispositivo de salida con un clic, o saca el audio por varios a la vez.
+- Cada dispositivo activo tiene su volumen general, y un deslizador maestro los mueve todos.
+- Las teclas de volumen del teclado suben y bajan todos los dispositivos activos.
+
+Requiere macOS 14.2 o posterior. No instala drivers ni extensiones: usa la API pública de Core Audio (*process taps*) y funciona dentro del sandbox.
+
+## Compilar
+
+Hace falta Xcode y [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+
+```bash
+scripts/build.sh            # compila en Debug → build/Build/Products/Debug/Mixer.app
+scripts/build.sh Release    # compila en Release
+scripts/test.sh             # tests de la lógica de audio
+```
+
+También se puede abrir `Mixer.xcodeproj` en Xcode. El proyecto se genera desde `project.yml`; tras cambiarlo, ejecuta `xcodegen generate`.
+
+El nombre de la app y su identificador (`com.rackslabs.mixer`) se definen únicamente en `project.yml`.
+
+## Cómo funciona
+
+| Pieza | Dónde | Qué hace |
+| --- | --- | --- |
+| Núcleo en tiempo real | `Packages/AudioCore/Sources/RTKernel` | C puro en el hilo de audio: aplica la ganancia de la app y la de cada dispositivo con rampa, y mide niveles. No reserva memoria ni bloquea. |
+| Cadena por aplicación | `Engine/AppTapPipeline.swift` | Captura el audio de una app con un *process tap*, silencia su salida original y lo reemite por un dispositivo agregado privado que reúne los dispositivos activos. |
+| Motor | `Engine/MixerEngine.swift` | Mantiene una cadena por app y la ajusta a lo que se le pide. |
+| Detección de apps | `Processes/` | Vigila los procesos de audio del sistema y agrupa los auxiliares (pestañas del navegador, servicios de WebKit) bajo su aplicación. |
+| Modelo | `Model/MixerModel.swift` | Estado de la interfaz: dispositivos, apps, volúmenes, enlace con las teclas y comprobación del permiso. |
+| Interfaz | `App/UI` | Ventana de SwiftUI que se abre desde el icono de la barra de menús. |
+
+Dos decisiones que conviene conocer:
+
+- **Solo se interviene lo necesario.** Una app al 100 %, con un único dispositivo que tiene volumen propio, no se toca: suena por la vía normal de macOS. La cadena se monta cuando hay algo que cambiar y queda a la espera, sin consumo, hasta que la app suena.
+- **Las teclas de volumen no se interceptan.** macOS ya mueve con ellas la salida por defecto, que es el dispositivo principal de Mixer. La app observa ese cambio y aplica la misma variación al resto de dispositivos activos. Así no hacen falta permisos de Accesibilidad.
+
+## Permiso de audio
+
+La primera vez que se cambia el volumen de una app, macOS pide permiso para acceder al audio del sistema. Antes de silenciar nada, Mixer comprueba que de verdad recibe sonido; si no lo recibe, avisa y deja todas las apps como estaban. El audio no se graba ni sale del equipo.
+
+## Limitaciones conocidas
+
+- Si el dispositivo principal no tiene volumen propio (por ejemplo, un monitor por HDMI) o ya está al 0 % o al 100 %, las teclas no generan cambio y los demás dispositivos no se mueven. Cuando entre los activos hay alguno con volumen propio, Mixer lo usa como principal.
+- AirPlay y Bluetooth dentro de un conjunto de varios dispositivos pueden ir con retardo entre sí.
+- Interceptar apps de llamadas puede afectar a su cancelación de eco. Con el menú contextual de cada app se puede marcar «No tocar nunca esta app».
+- Otras utilidades que también capturan el audio de las apps pueden interferir entre sí.
+
+## Publicación
+
+Los textos de la ficha y las notas para la revisión están en `AppStore/`.
