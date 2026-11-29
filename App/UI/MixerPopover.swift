@@ -6,11 +6,16 @@ import SwiftUI
 /// La ventana del mezclador que se abre desde la barra de menús.
 struct MixerPopover: View {
     let model: MixerModel
+    let presentation: Presentation
     @AppStorage(Preferences.hasSeenWelcome) private var hasSeenWelcome = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if !hasSeenWelcome {
+            if presentation.isIconHidden {
+                HiddenIconCard()
+                    .padding(.horizontal, 12)
+                    .padding(.top, 12)
+            } else if !hasSeenWelcome {
                 WelcomeCard { hasSeenWelcome = true }
                     .padding(.horizontal, 12)
                     .padding(.top, 12)
@@ -68,12 +73,33 @@ private struct WelcomeCard: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
+            Text("También puedes abrirlo desde cualquier sitio con \(HotKey.displayString).")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             Button("Entendido", action: dismiss)
                 .controlSize(.small)
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10))
+    }
+}
+
+/// El icono no cabe en la barra de menús y macOS lo ha escondido detrás de la cámara.
+private struct HiddenIconCard: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Label("El icono de Mixer está detrás de la cámara", systemImage: "eye.slash")
+                .font(.headline)
+            Text("La barra de menús está llena y macOS esconde los iconos que no caben. Abre Mixer cuando quieras con \(HotKey.displayString), o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.blue.opacity(0.10), in: RoundedRectangle(cornerRadius: 10))
     }
 }
 
@@ -138,6 +164,7 @@ private struct Footer: View {
                         NSWorkspace.shared.open(url)
                     }
                 }
+                Text("Abrir Mixer: \(HotKey.displayString)")
                 Divider()
                 Button("Salir de Mixer") { NSApp.terminate(nil) }
                     .keyboardShortcut("q")

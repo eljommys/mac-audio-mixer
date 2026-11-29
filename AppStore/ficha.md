@@ -35,6 +35,7 @@ Cada app que suena aparece sola en la lista, sin configurar nada. Mueve su desli
 • Las teclas de volumen del teclado mueven todos los dispositivos activos.
 • Medidores de nivel en tiempo real.
 • Recuerda el volumen de cada app.
+• Ábrelo desde la barra de menús o con ⌃⌥V desde cualquier sitio, aunque la cámara del MacBook tape su icono.
 
 Sin instalaciones raras: Mixer no instala drivers ni extensiones del sistema. Usa la tecnología de audio integrada en macOS y solo interviene en las apps cuyo volumen cambias; el resto suena como siempre.
 
@@ -65,6 +66,7 @@ Every app that plays sound shows up in the list on its own, with nothing to set 
 • Your keyboard's volume keys move every active device.
 • Real-time level meters.
 • Remembers each app's volume.
+• Open it from the menu bar or with ⌃⌥V from anywhere, even when the MacBook camera notch hides its icon.
 
 Nothing extra to install: Mixer does not install drivers or system extensions. It uses the audio technology built into macOS and only steps in for the apps whose volume you change; everything else plays as usual.
 
@@ -83,7 +85,9 @@ volume,mixer,audio,sound,app,speakers,headphones,output,mute,menu bar,per-app
 
 ```
 Mixer is a menu bar utility (LSUIElement) that provides per-app volume control. After launch, look for the
-slider icon in the menu bar; there is no Dock icon or main window.
+slider icon in the menu bar; there is no Dock icon or main window. On MacBooks with a camera notch and a full
+menu bar, macOS may hide the icon behind the notch: press Control-Option-V (or open the app again from
+Launchpad) to show the mixer in a floating panel at the top right of the screen.
 
 HOW TO TEST
 1. Play audio in any app (for example Music or a video in Safari). The app appears in the "Apps" list.
@@ -100,7 +104,8 @@ or transmitted, and the app has no network access.
 
 The app is fully sandboxed, uses no private APIs, and installs no drivers, kernel extensions or helpers.
 It does not use Accessibility or Input Monitoring: the volume keys keep working through macOS itself,
-and the app only observes the resulting volume change of the default output device.
+and the app only observes the resulting volume change of the default output device. The global shortcut
+uses the Carbon RegisterEventHotKey API.
 ```
 
 ## Pendiente antes de enviar

@@ -33,6 +33,22 @@
         }
       }
     },
+    "Abrir Mixer: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Mixer: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Mixer: %@"
+          }
+        }
+      }
+    },
     "Abrir al iniciar sesión": {
       "localizations": {
         "en": {
@@ -113,6 +129,22 @@
         }
       }
     },
+    "El icono de Mixer está detrás de la cámara": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Mixer icon is behind the camera"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El icono de Mixer está detrás de la cámara"
+          }
+        }
+      }
+    },
     "Entendido": {
       "localizations": {
         "en": {
@@ -125,6 +157,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entendido"
+          }
+        }
+      }
+    },
+    "La barra de menús está llena y macOS esconde los iconos que no caben. Abre Mixer cuando quieras con %@, o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your menu bar is full and macOS hides the icons that don't fit. Open Mixer any time with %@, or make room: hold ⌘ and drag the icons you don't use out of the menu bar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La barra de menús está llena y macOS esconde los iconos que no caben. Abre Mixer cuando quieras con %@, o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses."
           }
         }
       }
@@ -397,6 +445,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sonidos del sistema"
+          }
+        }
+      }
+    },
+    "También puedes abrirlo desde cualquier sitio con %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can also open it from anywhere with %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También puedes abrirlo desde cualquier sitio con %@."
           }
         }
       }

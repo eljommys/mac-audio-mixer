@@ -182,9 +182,10 @@ enum SelfTest {
         let model = MixerModel(settings: SettingsStore(defaults: UserDefaults(suiteName: suite)!))
         model.start()
         let welcomeSeen = UserDefaults.standard.bool(forKey: Preferences.hasSeenWelcome)
+        let presentation = Presentation()
 
         func snapshot(_ name: String, dark: Bool) {
-            let view = NSHostingView(rootView: MixerPopover(model: model))
+            let view = NSHostingView(rootView: MixerPopover(model: model, presentation: presentation))
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 340, height: 400), styleMask: [.borderless], backing: .buffered, defer: false)
             window.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
             window.backgroundColor = .windowBackgroundColor
@@ -215,6 +216,9 @@ enum SelfTest {
             UserDefaults.standard.set(false, forKey: Preferences.hasSeenWelcome)
             snapshot("bienvenida", dark: false)
             UserDefaults.standard.set(true, forKey: Preferences.hasSeenWelcome)
+            presentation.isIconHidden = true
+            snapshot("icono-oculto", dark: false)
+            presentation.isIconHidden = false
         }
         after(0.3) {
             if let key { model.setAppVolume(key, 0.6) }

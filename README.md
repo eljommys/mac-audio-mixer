@@ -6,6 +6,7 @@ Mezclador de volumen por aplicación para macOS, en la barra de menús.
 - Cambia de dispositivo de salida con un clic, o saca el audio por varios a la vez.
 - Cada dispositivo activo tiene su volumen general, y un deslizador maestro los mueve todos.
 - Las teclas de volumen del teclado suben y bajan todos los dispositivos activos.
+- Se abre desde el icono de la barra de menús, con el atajo **⌃⌥V** desde cualquier sitio, o volviendo a abrir la app.
 
 Requiere macOS 14.2 o posterior. No instala drivers ni extensiones: usa la API pública de Core Audio (*process taps*) y funciona dentro del sandbox.
 
@@ -42,6 +43,16 @@ Dos decisiones que conviene conocer:
 ## Permiso de audio
 
 La primera vez que se cambia el volumen de una app, macOS pide permiso para acceder al audio del sistema. Antes de silenciar nada, Mixer comprueba que de verdad recibe sonido; si no lo recibe, avisa y deja todas las apps como estaban. El audio no se graba ni sale del equipo.
+
+## Mac con notch
+
+Cuando la barra de menús está llena, macOS esconde detrás de la cámara los iconos que no caben, sin avisar. Mixer lo detecta comparando la posición de su icono con las zonas visibles a cada lado del notch (`NSScreen.auxiliaryTopLeftArea` / `auxiliaryTopRightArea`). En ese caso:
+
+- el mezclador se abre en un panel flotante arriba a la derecha en lugar de colgar del icono;
+- el panel avisa de que el icono está escondido y explica cómo hacer sitio (⌘ + arrastrar fuera los iconos que no se usen);
+- la primera vez que lo detecta, se abre solo para que se sepa cómo llegar a la app.
+
+El atajo ⌃⌥V usa la API de atajos de Carbon, que funciona dentro del sandbox sin permisos de Accesibilidad. El panel se cierra al hacer clic fuera o con Esc.
 
 ## Limitaciones conocidas
 
