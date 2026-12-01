@@ -63,7 +63,7 @@ El atajo usa la API de atajos de Carbon, que funciona dentro del sandbox sin per
 
 ## Publicación
 
-- `AppStore/app-store-connect.md`: todo lo que hay que rellenar en App Store Connect, campo a campo.
+- `AppStore/ficha-app-store.md` y `ficha-app-store-en.md`: la ficha para App Store Connect, campo a campo, en español e inglés. `python3 AppStore/comprobar-limites.py` comprueba que cada texto cabe en su límite.
 - `AppStore/capturas/`: capturas de 2560 × 1600 en español e inglés (se regeneran con `--selftest screenshots`).
 - `AppStore/assets/`: icono y logo a 1024 px. El icono se dibuja con `scripts/make-icon.swift`.
 - `docs/`: páginas de soporte y privacidad para GitHub Pages.

@@ -48,7 +48,7 @@ targets:
         LSUIElement: true
         LSApplicationCategoryType: public.app-category.utilities
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
-        NSHumanReadableCopyright: "© 2026 Jommys"
+        NSHumanReadableCopyright: "© 2026 Racks Labs"
         NSAudioCaptureUsageDescription: "Mixer necesita acceder al audio de las aplicaciones para poder ajustar el volumen de cada una por separado. El sonido no se graba ni sale de tu Mac."
     entitlements:
       path: App/Mixer.entitlements

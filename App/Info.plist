@@ -31,6 +31,6 @@
 	<key>NSAudioCaptureUsageDescription</key>
 	<string>Mixer necesita acceder al audio de las aplicaciones para poder ajustar el volumen de cada una por separado. El sonido no se graba ni sale de tu Mac.</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 Jommys</string>
+	<string>© 2026 Racks Labs</string>
 </dict>
 </plist>
