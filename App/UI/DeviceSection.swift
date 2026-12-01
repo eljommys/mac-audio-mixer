@@ -60,10 +60,11 @@ private struct DeviceRowView: View {
                 } label: {
                     Image(systemName: row.isSelected ? "checkmark.circle.fill" : "circle")
                         .font(.system(size: 16))
-                        .foregroundStyle(row.isSelected ? Color.accentColor : Color.secondary)
+                        .foregroundStyle(row.isSelected ? Color.primary : Color.secondary)
                 }
                 .buttonStyle(.plain)
-                .disabled(row.isSelected && !canDeselect)
+                // El último dispositivo activo no se puede quitar (el modelo lo impide); no se atenúa
+                // para que no parezca roto.
                 .help(row.isSelected ? "Quitar de la salida" : "Sonar también por este dispositivo")
                 .accessibilityLabel(row.isSelected ? "Quitar de la salida" : "Sonar también por este dispositivo")
 

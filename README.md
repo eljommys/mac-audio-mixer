@@ -6,7 +6,7 @@ Mezclador de volumen por aplicación para macOS, en la barra de menús.
 - Cambia de dispositivo de salida con un clic, o saca el audio por varios a la vez.
 - Cada dispositivo activo tiene su volumen general, y un deslizador maestro los mueve todos.
 - Las teclas de volumen del teclado suben y bajan todos los dispositivos activos.
-- Se abre desde el icono de la barra de menús, con el atajo **⌃⌥V** desde cualquier sitio, o volviendo a abrir la app.
+- Se abre desde el icono de la barra de menús, con un atajo global (por defecto **⌃⌥V**, se cambia en el propio mezclador) o volviendo a abrir la app.
 
 Requiere macOS 14.2 o posterior. No instala drivers ni extensiones: usa la API pública de Core Audio (*process taps*) y funciona dentro del sandbox.
 
@@ -52,7 +52,7 @@ Cuando la barra de menús está llena, macOS esconde detrás de la cámara los i
 - el panel avisa de que el icono está escondido y explica cómo hacer sitio (⌘ + arrastrar fuera los iconos que no se usen);
 - la primera vez que lo detecta, se abre solo para que se sepa cómo llegar a la app.
 
-El atajo ⌃⌥V usa la API de atajos de Carbon, que funciona dentro del sandbox sin permisos de Accesibilidad. El panel se cierra al hacer clic fuera o con Esc.
+El atajo usa la API de atajos de Carbon, que funciona dentro del sandbox sin permisos de Accesibilidad. Se elige en el pie del mezclador; si otra app ya usa la combinación, avisa y conserva la anterior. El panel se cierra al hacer clic fuera o con Esc.
 
 ## Limitaciones conocidas
 
@@ -63,4 +63,8 @@ El atajo ⌃⌥V usa la API de atajos de Carbon, que funciona dentro del sandbox
 
 ## Publicación
 
-Los textos de la ficha y las notas para la revisión están en `AppStore/`.
+- `AppStore/app-store-connect.md`: todo lo que hay que rellenar en App Store Connect, campo a campo.
+- `AppStore/capturas/`: capturas de 2560 × 1600 en español e inglés (se regeneran con `--selftest screenshots`).
+- `AppStore/assets/`: icono y logo a 1024 px. El icono se dibuja con `scripts/make-icon.swift`.
+- `docs/`: páginas de soporte y privacidad para GitHub Pages.
+- `scripts/install.sh`: compila en Release, instala en `/Applications` y abre la app.

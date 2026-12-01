@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "es",
   "strings": {
+    "%@ ya lo usa otra app. Elige otra combinación.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is already used by another app. Choose a different combination."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ya lo usa otra app. Elige otra combinación."
+          }
+        }
+      }
+    },
     "%lld %": {
       "localizations": {
         "en": {
@@ -29,22 +45,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir Ajustes"
-          }
-        }
-      }
-    },
-    "Abrir Mixer: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Mixer: %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir Mixer: %@"
           }
         }
       }
@@ -145,6 +145,22 @@
         }
       }
     },
+    "Atajo para abrir el mezclador": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcut to open the mixer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atajo para abrir el mezclador"
+          }
+        }
+      }
+    },
     "Cada app que suene aparecerá sola en la lista. La primera vez que cambies el volumen de una, macOS te pedirá permiso para acceder al audio del sistema: hace falta para ajustarlo. El sonido no se graba ni sale de tu Mac.": {
       "localizations": {
         "en": {
@@ -157,6 +173,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cada app que suene aparecerá sola en la lista. La primera vez que cambies el volumen de una, macOS te pedirá permiso para acceder al audio del sistema: hace falta para ajustarlo. El sonido no se graba ni sale de tu Mac."
+          }
+        }
+      }
+    },
+    "Cambiar el atajo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change shortcut"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar el atajo"
           }
         }
       }
@@ -205,6 +237,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "La barra de menús está llena y macOS esconde los iconos que no caben. Abre Mixer cuando quieras con %@, o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses."
+          }
+        }
+      }
+    },
+    "La barra de menús está llena y macOS esconde los iconos que no caben. Ábrelo desde Spotlight o ponle un atajo abajo, o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your menu bar is full and macOS hides the icons that don't fit. Open it from Spotlight or set a shortcut below, or make room: hold ⌘ and drag the icons you don't use out of the menu bar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La barra de menús está llena y macOS esconde los iconos que no caben. Ábrelo desde Spotlight o ponle un atajo abajo, o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses."
           }
         }
       }
@@ -289,6 +337,22 @@
         }
       }
     },
+    "Ninguno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguno"
+          }
+        }
+      }
+    },
     "No hay dispositivos de salida": {
       "localizations": {
         "en": {
@@ -301,6 +365,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "No hay dispositivos de salida"
+          }
+        }
+      }
+    },
+    "No se pudo usar %@ (error %lld).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't use %@ (error %lld)."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo usar %@ (error %lld)."
           }
         }
       }
@@ -321,6 +401,38 @@
         }
       }
     },
+    "Pulsa el atajo…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type shortcut…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa el atajo…"
+          }
+        }
+      }
+    },
+    "Pulsa la combinación nueva, o Esc para cancelar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press the new key combination, or Esc to cancel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsa la combinación nueva, o Esc para cancelar"
+          }
+        }
+      }
+    },
     "Quitar de la salida": {
       "localizations": {
         "en": {
@@ -333,6 +445,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitar de la salida"
+          }
+        }
+      }
+    },
+    "Quitar el atajo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove shortcut"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar el atajo"
           }
         }
       }

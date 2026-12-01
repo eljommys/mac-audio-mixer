@@ -17,9 +17,11 @@
 		73FF8BECB93F09C833C3CE55 /* AudioCore in Frameworks */ = {isa = PBXBuildFile; productRef = EA303E1E6BF114AAA6206DE0 /* AudioCore */; };
 		77039DD92C11E65830995592 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32BA3CEE897AE95924D57DB5 /* Controls.swift */; };
 		7FA99B50832900BE5F02842C /* StatusItemPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 340CC3E792F7DCE32876DB12 /* StatusItemPlacement.swift */; };
+		C2A76C46B93532C8390F295B /* Screenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E2011C750ABE9A111706AAF /* Screenshots.swift */; };
 		CBDBA464E755409A383ACAA6 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8C5B47BCD1479BEDF274FDE9 /* InfoPlist.xcstrings */; };
 		CE99EAD5B8034812628F6BCD /* HotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52F7A8B0520ED7D5DE4C7E7 /* HotKey.swift */; };
 		CEC542864DE332A5F946FC3E /* MixerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B3D03765AA453A8E7DC725 /* MixerApp.swift */; };
+		DF391B9F4C9833C5C48F8E45 /* ShortcutRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AC1292115860ACACC2FB0F8 /* ShortcutRecorder.swift */; };
 		F526FF2C8BF28832ED7E9A37 /* MixerPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C332B05A911EC0B8D24EA1C3 /* MixerPanel.swift */; };
 /* End PBXBuildFile section */
 
@@ -27,6 +29,8 @@
 		32BA3CEE897AE95924D57DB5 /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
 		340CC3E792F7DCE32876DB12 /* StatusItemPlacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemPlacement.swift; sourceTree = "<group>"; };
 		3EE699BBE03FB46A09CD7D5C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4E2011C750ABE9A111706AAF /* Screenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Screenshots.swift; sourceTree = "<group>"; };
+		5AC1292115860ACACC2FB0F8 /* ShortcutRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutRecorder.swift; sourceTree = "<group>"; };
 		5C0C5EB931EFF4A68953545A /* SelfTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelfTest.swift; sourceTree = "<group>"; };
 		6BF662437A8F1A85AB7D1EBA /* DeviceSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceSection.swift; sourceTree = "<group>"; };
 		7495A06ED97CCF3EB67EBC64 /* Mixer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Mixer.entitlements; sourceTree = "<group>"; };
@@ -98,6 +102,7 @@
 				32BA3CEE897AE95924D57DB5 /* Controls.swift */,
 				6BF662437A8F1A85AB7D1EBA /* DeviceSection.swift */,
 				EB847E170481376E58DA9565 /* MixerPopover.swift */,
+				5AC1292115860ACACC2FB0F8 /* ShortcutRecorder.swift */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -113,6 +118,7 @@
 		D57EDF3033529645B5EDFCE5 /* Debug */ = {
 			isa = PBXGroup;
 			children = (
+				4E2011C750ABE9A111706AAF /* Screenshots.swift */,
 				5C0C5EB931EFF4A68953545A /* SelfTest.swift */,
 			);
 			path = Debug;
@@ -205,7 +211,9 @@
 				CEC542864DE332A5F946FC3E /* MixerApp.swift in Sources */,
 				F526FF2C8BF28832ED7E9A37 /* MixerPanel.swift in Sources */,
 				37480AC4C7A154B7965AA350 /* MixerPopover.swift in Sources */,
+				C2A76C46B93532C8390F295B /* Screenshots.swift in Sources */,
 				22B1B3DE0C0934CB88D78B67 /* SelfTest.swift in Sources */,
+				DF391B9F4C9833C5C48F8E45 /* ShortcutRecorder.swift in Sources */,
 				7FA99B50832900BE5F02842C /* StatusItemPlacement.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -217,6 +225,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/Mixer.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_APP_SANDBOX = YES;
@@ -235,6 +244,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = App/Mixer.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_APP_SANDBOX = YES;

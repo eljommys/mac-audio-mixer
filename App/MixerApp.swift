@@ -26,7 +26,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var statusItem: NSStatusItem?
     private let popover = NSPopover()
     private var panel: MixerPanel?
-    private var hotKey: HotKey?
     private var levelTimer: Timer?
     private var iconObservers: [NSObjectProtocol] = []
 
@@ -43,12 +42,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
                     let window = self?.statusItem?.button?.window
                     print("ventana:", window.map { "\($0.frame)" } ?? "ninguna",
-                          "oculto:", StatusItemPlacement.isHidden(self?.statusItem?.button),
-                          "atajo:", self?.hotKey != nil)
+                          "oculto:", StatusItemPlacement.isHidden(self?.statusItem?.button))
                     fflush(stdout)
                     exit(0)
                 }
-                hotKey = HotKey { }
+                return
+            }
+            if arguments.first == "screenshots" {
+                Screenshots.run()
+                return
+            }
+            if arguments.first == "hotkey" {
+                SelfTest.runHotKey()
                 return
             }
             if arguments.first == "ui" {
@@ -67,7 +72,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         model.start()
         setUpStatusItem()
         setUpPopover()
-        hotKey = HotKey { [weak self] in self?.toggleMixer() }
+        HotKeySettings.shared.activate { [weak self] in self?.toggleMixer() }
 
         // Se mira la posición del icono cuando macOS ya ha colocado la barra de menús.
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in

@@ -39,6 +39,8 @@ struct MixerPopover: View {
         }
         .frame(width: 340)
         .fixedSize(horizontal: false, vertical: true)
+        // Estética en blanco y negro: los controles no toman el color de acento del sistema.
+        .tint(.primary)
     }
 }
 
@@ -73,10 +75,12 @@ private struct WelcomeCard: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("También puedes abrirlo desde cualquier sitio con \(HotKey.displayString).")
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+            if let shortcut = HotKeySettings.shared.displayString {
+                Text("También puedes abrirlo desde cualquier sitio con \(shortcut).")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             HStack {
                 // Una app de barra de menús solo sirve si está en marcha: se ofrece, pero lo decide el usuario.
                 if !LoginItem.shared.isEnabled {
@@ -102,7 +106,13 @@ private struct HiddenIconCard: View {
         VStack(alignment: .leading, spacing: 6) {
             Label("El icono de Mixer está detrás de la cámara", systemImage: "eye.slash")
                 .font(.headline)
-            Text("La barra de menús está llena y macOS esconde los iconos que no caben. Abre Mixer cuando quieras con \(HotKey.displayString), o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses.")
+            Group {
+                if let shortcut = HotKeySettings.shared.displayString {
+                    Text("La barra de menús está llena y macOS esconde los iconos que no caben. Abre Mixer cuando quieras con \(shortcut), o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses.")
+                } else {
+                    Text("La barra de menús está llena y macOS esconde los iconos que no caben. Ábrelo desde Spotlight o ponle un atajo abajo, o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses.")
+                }
+            }
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -173,37 +183,52 @@ final class LoginItem {
 
 private struct Footer: View {
     private let loginItem = LoginItem.shared
+    private let hotKeys = HotKeySettings.shared
 
     var body: some View {
-        HStack {
-            Toggle("Abrir al iniciar sesión", isOn: Binding(
-                get: { loginItem.isEnabled },
-                set: { loginItem.set($0) }
-            ))
-            .toggleStyle(.checkbox)
-            .font(.callout)
-            .onAppear { loginItem.refresh() }
-
-            Spacer()
-
-            Menu {
-                Button("Ajustes de sonido del sistema…") {
-                    if let url = URL(string: "x-apple.systempreferences:com.apple.Sound-Settings.extension") {
-                        NSWorkspace.shared.open(url)
-                    }
-                }
-                Text("Abrir Mixer: \(HotKey.displayString)")
-                Divider()
-                // Sin ⌘Q: el panel flotante recibe el teclado aunque estés en otra app, y un ⌘Q pensado
-                // para esa app cerraría Mixer. Salir solo con un clic explícito.
-                Button("Salir de Mixer") { NSApp.terminate(nil) }
-            } label: {
-                Image(systemName: "ellipsis.circle")
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("Atajo para abrir el mezclador")
+                    .font(.callout)
+                Spacer()
+                ShortcutRecorder()
             }
-            .menuStyle(.borderlessButton)
-            .menuIndicator(.hidden)
-            .fixedSize()
-            .help("Más opciones")
+            if let problem = hotKeys.problem {
+                Text(problem)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            HStack {
+                Toggle("Abrir al iniciar sesión", isOn: Binding(
+                    get: { loginItem.isEnabled },
+                    set: { loginItem.set($0) }
+                ))
+                .toggleStyle(.checkbox)
+                .font(.callout)
+                .onAppear { loginItem.refresh() }
+
+                Spacer()
+
+                Menu {
+                    Button("Ajustes de sonido del sistema…") {
+                        if let url = URL(string: "x-apple.systempreferences:com.apple.Sound-Settings.extension") {
+                            NSWorkspace.shared.open(url)
+                        }
+                    }
+                    Divider()
+                    // Sin ⌘Q: el panel flotante recibe el teclado aunque estés en otra app, y un ⌘Q pensado
+                    // para esa app cerraría Mixer. Salir solo con un clic explícito.
+                    Button("Salir de Mixer") { NSApp.terminate(nil) }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
+                .help("Más opciones")
+            }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)

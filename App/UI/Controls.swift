@@ -51,7 +51,7 @@ struct LevelMeter: View {
             ZStack(alignment: .leading) {
                 Capsule().fill(.quaternary)
                 Capsule()
-                    .fill(Color.green.opacity(0.85))
+                    .fill(Color.primary.opacity(0.6))
                     .frame(width: proxy.size.width * fraction)
             }
         }

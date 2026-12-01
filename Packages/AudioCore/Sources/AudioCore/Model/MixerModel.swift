@@ -17,6 +17,14 @@ public final class MixerModel {
         public var volume: Float
         public var isMuted: Bool
         public var id: String { device.uid }
+
+        public init(device: OutputDevice, isSelected: Bool, isPrimary: Bool, volume: Float, isMuted: Bool) {
+            self.device = device
+            self.isSelected = isSelected
+            self.isPrimary = isPrimary
+            self.volume = volume
+            self.isMuted = isMuted
+        }
     }
 
     public struct AppRow: Identifiable, Equatable {
@@ -26,6 +34,14 @@ public final class MixerModel {
         public var isActive: Bool
         public var isIgnored: Bool
         public var id: String { identity.key }
+
+        public init(identity: AppIdentity, volume: Float, isMuted: Bool, isActive: Bool, isIgnored: Bool) {
+            self.identity = identity
+            self.volume = volume
+            self.isMuted = isMuted
+            self.isActive = isActive
+            self.isIgnored = isIgnored
+        }
     }
 
     public enum AudioAccess: Equatable {
@@ -85,6 +101,16 @@ public final class MixerModel {
     public init(settings: SettingsStore = SettingsStore()) {
         self.settings = settings
         self.audioAccess = settings.audioAccessConfirmed ? .granted : .notChecked
+    }
+
+    /// Rellena la interfaz con datos de ejemplo, sin tocar el audio. Para capturas de pantalla:
+    /// el modelo no debe estar arrancado.
+    public func showcase(devices: [DeviceRow], apps: [AppRow], levels: [String: Float]) {
+        guard !isStarted else { return }
+        self.devices = devices
+        self.apps = apps
+        self.levels = levels
+        self.audioAccess = .granted
     }
 
     // MARK: Ciclo de vida

@@ -1,5 +1,6 @@
 #if DEBUG
 import AppKit
+import Carbon.HIToolbox
 import AudioCore
 import CoreAudio
 import Darwin
@@ -270,6 +271,55 @@ enum SelfTest {
             log("ERROR: \(error)")
         }
         log("== FIN ==")
+    }
+
+    /// Comprueba nombres de teclas, registro, conflictos y persistencia del atajo.
+    static func runHotKey() {
+        log("== atajo ==")
+        let samples: [(UInt32, UInt32)] = [
+            (UInt32(kVK_ANSI_V), UInt32(controlKey | optionKey)),
+            (UInt32(kVK_ANSI_M), UInt32(cmdKey | shiftKey)),
+            (UInt32(kVK_ANSI_Semicolon), UInt32(controlKey)),   // en teclado español es la Ñ
+            (UInt32(kVK_F5), 0),
+            (UInt32(kVK_Space), UInt32(optionKey | cmdKey)),
+        ]
+        for (key, mods) in samples {
+            log("  tecla \(key) mods \(mods) -> \(KeyCombo(keyCode: key, modifiers: mods).displayString)")
+        }
+
+        let combo = KeyCombo(keyCode: UInt32(kVK_ANSI_J), modifiers: UInt32(controlKey | optionKey | cmdKey))
+        do {
+            let first = try HotKey(combo) {}
+            log("  registrar \(combo.displayString): OK")
+            do {
+                _ = try HotKey(combo) {}
+                log("  registrar otra vez: OK (no detecta conflicto)")
+            } catch let error as HotKey.RegistrationError {
+                log("  registrar otra vez: ocupado=\(error.isTaken) status=\(error.status)")
+            }
+            _ = first
+        } catch {
+            log("  ERROR: \(error)")
+        }
+
+        let settings = HotKeySettings.shared
+        let original = settings.combo
+        log("  guardado al arrancar: \(settings.displayString ?? "ninguno")")
+        settings.activate {}
+        log("  activado: problema=\(settings.problem ?? "ninguno")")
+        let blocker = try? HotKey(combo) {}
+        settings.set(combo)
+        log("  elegir uno ocupado: actual=\(settings.displayString ?? "ninguno") problema=\(settings.problem ?? "ninguno")")
+        _ = blocker
+        let free = KeyCombo(keyCode: UInt32(kVK_ANSI_K), modifiers: UInt32(controlKey | optionKey | cmdKey))
+        settings.set(free)
+        log("  elegir uno libre: actual=\(settings.displayString ?? "ninguno") problema=\(settings.problem ?? "ninguno")")
+        settings.set(nil)
+        log("  quitar: actual=\(settings.displayString ?? "ninguno")")
+        settings.set(original)
+        log("  restaurado: \(settings.displayString ?? "ninguno")")
+        log("== FIN ==")
+        exit(0)
     }
 
     /// Mide cuándo empieza a correr la E/S de una app que aún no suena.
