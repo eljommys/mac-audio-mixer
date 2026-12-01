@@ -82,4 +82,11 @@ fi
 # La página de descarga apunta siempre a la última versión.
 sed -i '' -E "s#descargas/AudioMixer-[0-9.]+\.dmg#descargas/$DMG_NAME#g; s#(data-version=\")[0-9.]+#\1$VERSION#g" docs/index.html
 
+# Las copias intermedias (la notarizada, la que guarda el archivo de Xcode) no deben quedar
+# registradas en el sistema: la única instalación es la de /Applications.
+LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+find "$PWD/build" -name "$APP_NAME" -type d -prune 2>/dev/null | while IFS= read -r copy; do
+    "$LSREG" -u "$copy" 2>/dev/null || true
+done
+
 echo "==> Listo: docs/descargas/$DMG_NAME ($(du -h "docs/descargas/$DMG_NAME" | cut -f1))"

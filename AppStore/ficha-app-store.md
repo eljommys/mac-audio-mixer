@@ -334,7 +334,9 @@ compilación con el mismo número que otra ya subida. Antes de volver a subir, s
 La compilación tarda unos minutos en procesarse. Cuando aparezca, selecciónala en
 *Build* dentro de la versión 1.0, guarda y pulsa **Add for Review**.
 
-La 1.0.0 (1) se subió el 1 de diciembre de 2026.
+La 1.0.0 (1) se subió el 1 de diciembre de 2026. La 1.0.0 (2), el 2 de diciembre:
+corrige que las apps tardaran en aparecer en el mezclador. Es la que hay que elegir en
+*Build*.
 
 ---
 
