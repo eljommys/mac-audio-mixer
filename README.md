@@ -17,7 +17,7 @@ Requiere macOS 14.2 o posterior. No instala drivers ni extensiones: usa la API p
 Hace falta Xcode y [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
 ```bash
-scripts/build.sh            # compila en Debug → "build/Build/Products/Debug/Audio Mixer.app"
+scripts/build.sh            # compila en Debug → "build.noindex/Build/Products/Debug/Audio Mixer.app"
 scripts/build.sh Release    # compila en Release
 scripts/test.sh             # tests de la lógica de audio
 ```

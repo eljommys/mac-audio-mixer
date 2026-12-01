@@ -7,10 +7,9 @@ unset CPATH C_INCLUDE_PATH CPLUS_INCLUDE_PATH OBJC_INCLUDE_PATH LIBRARY_PATH CFL
 CONFIG="${1:-Debug}"
 xcodegen generate --quiet
 xcodebuild -project Mixer.xcodeproj -scheme Mixer -configuration "$CONFIG" \
-  -derivedDataPath build -destination 'platform=macOS' build | grep -E "^\/.*: (error|warning):|^\*\* |^error:" || true
-# Las compilaciones de desarrollo no deben aparecer en Spotlight ni pasar por «la app» ante el sistema:
-# la única instalación es la de /Applications.
-touch build/.metadata_never_index
+  -derivedDataPath build.noindex -destination 'platform=macOS' build | grep -E "^\/.*: (error|warning):|^\*\* |^error:" || true
+# Las compilaciones van a build.noindex/: Spotlight (y con él el Launchpad) no indexa carpetas que
+# acaban en .noindex. Además se quitan del registro de apps: la única instalación es /Applications.
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \
-  -u "$PWD/build/Build/Products/$CONFIG/Audio Mixer.app" 2>/dev/null || true
-echo "App: build/Build/Products/$CONFIG/Audio Mixer.app"
+  -u "$PWD/build.noindex/Build/Products/$CONFIG/Audio Mixer.app" 2>/dev/null || true
+echo "App: build.noindex/Build/Products/$CONFIG/Audio Mixer.app"

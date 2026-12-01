@@ -305,7 +305,7 @@ dispositivos. Se regeneran con:
 
 ```bash
 scripts/build.sh
-open -n -W "build/Build/Products/Debug/Audio Mixer.app" --args --selftest screenshots -AppleLanguages "(es)"
+open -n -W "build.noindex/Build/Products/Debug/Audio Mixer.app" --args --selftest screenshots -AppleLanguages "(es)"
 # Salen en ~/Library/Containers/com.rackslabs.mixer/Data/tmp/screenshots
 ```
 

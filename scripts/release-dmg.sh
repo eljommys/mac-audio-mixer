@@ -3,9 +3,9 @@
 # para que macOS deje abrirla en cualquier Mac sin avisos.
 #
 # Uso:
-#   scripts/release-dmg.sh            # usa el archivo de build/Mixer.xcarchive (el de scripts/upload.sh)
+#   scripts/release-dmg.sh            # usa el archivo de build.noindex/Mixer.xcarchive (el de scripts/upload.sh)
 #   scripts/release-dmg.sh --archive  # archiva antes de nuevo
-#   scripts/release-dmg.sh --dmg-only # solo empaqueta la app ya notarizada de build/notarized
+#   scripts/release-dmg.sh --dmg-only # solo empaqueta la app ya notarizada de build.noindex/notarized
 #
 # Deja el DMG en docs/descargas/ (lo sirve GitHub Pages) y enlaza la página de descarga a él.
 
@@ -14,8 +14,8 @@ cd "$(dirname "$0")/.."
 unset CPATH C_INCLUDE_PATH CPLUS_INCLUDE_PATH OBJC_INCLUDE_PATH LIBRARY_PATH CFLAGS CPPFLAGS LDFLAGS
 
 TEAM_ID="25G3Q8388L"
-ARCHIVE="build/Mixer.xcarchive"
-NOTARIZED="build/notarized"
+ARCHIVE="build.noindex/Mixer.xcarchive"
+NOTARIZED="build.noindex/notarized"
 APP_NAME="Audio Mixer.app"
 
 if [[ "${1:-}" == "--archive" || ! -d "$ARCHIVE" ]]; then
@@ -24,7 +24,7 @@ if [[ "${1:-}" == "--archive" || ! -d "$ARCHIVE" ]]; then
     rm -rf "$ARCHIVE"
     xcodebuild -project Mixer.xcodeproj -scheme Mixer -configuration Release \
         -destination 'generic/platform=macOS' -archivePath "$ARCHIVE" \
-        -allowProvisioningUpdates archive | grep -E "^\*\* |error:" || true
+        -derivedDataPath build.noindex -allowProvisioningUpdates archive | grep -E "^\*\* |error:" || true
 fi
 VERSION=$(/usr/libexec/PlistBuddy -c "Print :ApplicationProperties:CFBundleShortVersionString" "$ARCHIVE/Info.plist")
 
@@ -46,7 +46,7 @@ cat > "$OPTIONS" <<PLIST
 </dict>
 </plist>
 PLIST
-xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath build/devid \
+xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath build.noindex/devid \
     -exportOptionsPlist "$OPTIONS" -allowProvisioningUpdates 2>&1 | grep -E "EXPORT|error" || true
 
 echo "==> Esperando a Apple"
@@ -85,7 +85,7 @@ sed -i '' -E "s#descargas/AudioMixer-[0-9.]+\.dmg#descargas/$DMG_NAME#g; s#(data
 # Las copias intermedias (la notarizada, la que guarda el archivo de Xcode) no deben quedar
 # registradas en el sistema: la única instalación es la de /Applications.
 LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
-find "$PWD/build" -name "$APP_NAME" -type d -prune 2>/dev/null | while IFS= read -r copy; do
+find "$PWD/build.noindex" -name "$APP_NAME" -type d -prune 2>/dev/null | while IFS= read -r copy; do
     "$LSREG" -u "$copy" 2>/dev/null || true
 done
 

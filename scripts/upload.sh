@@ -6,7 +6,7 @@
 # Uso:
 #   scripts/upload.sh                 # con la cuenta añadida en Xcode › Ajustes › Cuentas
 #   ASC_KEY_ID=… ASC_ISSUER_ID=… scripts/upload.sh   # con una clave de la API de App Store Connect
-#   scripts/upload.sh --export-only   # firma y deja el paquete en build/export, sin subirlo
+#   scripts/upload.sh --export-only   # firma y deja el paquete en build.noindex/export, sin subirlo
 #
 # La clave .p8 va en ~/.appstoreconnect/private_keys/AuthKey_<id>.p8. El Issuer ID está en
 # App Store Connect › Usuarios y acceso › Integraciones › Claves, encima de la tabla.
@@ -16,8 +16,8 @@ cd "$(dirname "$0")/.."
 unset CPATH C_INCLUDE_PATH CPLUS_INCLUDE_PATH OBJC_INCLUDE_PATH LIBRARY_PATH CFLAGS CPPFLAGS LDFLAGS
 
 TEAM_ID="25G3Q8388L"
-ARCHIVE="build/Mixer.xcarchive"
-EXPORT_DIR="build/export"
+ARCHIVE="build.noindex/Mixer.xcarchive"
+EXPORT_DIR="build.noindex/export"
 DESTINATION="upload"
 [[ "${1:-}" == "--export-only" ]] && DESTINATION="export"
 
@@ -40,7 +40,7 @@ xcodegen generate --quiet
 rm -rf "$ARCHIVE"
 xcodebuild -project Mixer.xcodeproj -scheme Mixer -configuration Release \
     -destination 'generic/platform=macOS' \
-    -archivePath "$ARCHIVE" \
+    -archivePath "$ARCHIVE" -derivedDataPath build.noindex \
     -allowProvisioningUpdates ${AUTH[@]+"${AUTH[@]}"} \
     archive | grep -E "^\*\* |error:" || true
 [[ -d "$ARCHIVE" ]] || { echo "error: no se generó el archivo" >&2; exit 1; }

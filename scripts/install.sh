@@ -7,12 +7,12 @@ scripts/build.sh Release
 pkill -x "Audio Mixer" 2>/dev/null && sleep 0.5 || true
 pkill -x Mixer 2>/dev/null && sleep 0.5 || true   # nombre de las primeras versiones
 rm -rf "/Applications/$APP" /Applications/Mixer.app
-cp -R "build/Build/Products/Release/$APP" /Applications/
+cp -R "build.noindex/Build/Products/Release/$APP" /Applications/
 # La única instalación es la de /Applications: las compilaciones de la carpeta del proyecto se quitan
 # del registro de apps del sistema (se registran solas en cuanto se abren, p. ej. en las pruebas).
 LSREG=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 for config in Debug Release; do
-    "$LSREG" -u "$PWD/build/Build/Products/$config/$APP" 2>/dev/null || true
+    "$LSREG" -u "$PWD/build.noindex/Build/Products/$config/$APP" 2>/dev/null || true
 done
 open "/Applications/$APP"
 echo "Instalada en /Applications/$APP"
