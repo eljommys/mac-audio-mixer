@@ -566,7 +566,14 @@ public final class MixerModel {
 
     // MARK: Tareas periódicas
 
+    /// Vuelve a mirar ahora mismo qué apps suenan. Para cuando se abre el mezclador.
+    public func refreshNow() {
+        monitor.refresh()
+    }
+
     private func tick() {
+        // Red de seguridad: macOS no siempre avisa cuando una app empieza o deja de sonar.
+        monitor.refresh()
         let now = Date()
         let statuses = engine.statuses()
         let active = Set(monitor.groups.filter(\.isActive).map(\.id))

@@ -25,7 +25,9 @@ public final class ProcessMonitor {
 
     private let resolver = AppResolver()
     private var listListener: HALListener?
-    private var outputListeners: [AudioObjectID: HALListener] = [:]
+    /// Por proceso: avisos de «empieza o deja de sonar». macOS solo manda de forma fiable el de
+    /// actividad general (`IsRunning`), no el de salida, así que se escuchan los dos.
+    private var outputListeners: [AudioObjectID: [HALListener]] = [:]
     private var identities: [AudioObjectID: AppIdentity?] = [:]
     private var refreshScheduled = false
 
@@ -64,11 +66,12 @@ public final class ProcessMonitor {
             identities[object] = nil
         }
         for process in processes where outputListeners[process.id] == nil {
-            outputListeners[process.id] = HALListener(
-                process.id, PropertyAddress(kAudioProcessPropertyIsRunningOutput)
-            ) { [weak self] in
-                self?.scheduleRefresh()
-            }
+            outputListeners[process.id] = [kAudioProcessPropertyIsRunning, kAudioProcessPropertyIsRunningOutput]
+                .compactMap { selector in
+                    HALListener(process.id, PropertyAddress(selector)) { [weak self] in
+                        self?.scheduleRefresh()
+                    }
+                }
         }
 
         var byKey: [String: AppGroup] = [:]

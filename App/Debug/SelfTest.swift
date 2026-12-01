@@ -322,6 +322,52 @@ enum SelfTest {
         exit(0)
     }
 
+    /// Mide cuánto tarda una app en aparecer en la lista desde que empieza a sonar.
+    /// Uso: `--selftest latency <pid>`: el proceso debe estar registrado y aún en silencio.
+    static func runLatency(arguments: [String]) {
+        guard let pid = arguments.first.flatMap({ pid_t($0) }) else { exit(1) }
+        let suite = "com.rackslabs.mixer.selftest"
+        UserDefaults().removePersistentDomain(forName: suite)
+        let model = MixerModel(settings: SettingsStore(defaults: UserDefaults(suiteName: suite)!))
+        model.start()
+        let origin = Date()
+        func t() -> String { String(format: "%6.3f", Date().timeIntervalSince(origin)) }
+
+        // Avisos que manda macOS para el proceso, sin pasar por la app.
+        var listeners: [HALListener] = []
+        var object: AudioObjectID?
+        for _ in 0..<100 where object == nil {
+            object = AudioProcesses.all().first { $0.pid == pid }?.id
+            if object == nil { Thread.sleep(forTimeInterval: 0.05) }
+        }
+        guard let object else { log("ERROR: el proceso no aparece"); exit(1) }
+        for (name, selector) in [("piro", kAudioProcessPropertyIsRunningOutput), ("pir?", kAudioProcessPropertyIsRunning)] {
+            if let l = HALListener(object, PropertyAddress(selector), queue: .main, handler: {
+                log("\(t()) aviso \(name) -> \(AudioProcesses.isRunningOutput(object))")
+            }) { listeners.append(l) }
+        }
+
+        let key = AudioProcesses.all().first { $0.pid == pid }.flatMap { AppResolver().identity(for: $0)?.key }
+        log("clave en la lista: \(key ?? "ninguna")")
+        var lastReal = false
+        var lastListed = false
+        let timer = Timer(timeInterval: 0.01, repeats: true) { _ in
+            let real = AudioProcesses.isRunningOutput(object)
+            if real != lastReal { log("\(t()) REAL sonando=\(real)"); lastReal = real }
+            let listed = model.apps.contains { $0.id == key && $0.isActive }
+            if listed != lastListed { log("\(t()) LISTA sonando=\(listed)"); lastListed = listed }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 17) {
+            _ = listeners
+            timer.invalidate()
+            model.shutdown()
+            UserDefaults().removePersistentDomain(forName: suite)
+            log("== FIN ==")
+            exit(0)
+        }
+    }
+
     /// Mide cuándo empieza a correr la E/S de una app que aún no suena.
     /// Uso: `--selftest autostart <pid> <0|1>`
     private static func runAutoStart(arguments: [String]) {

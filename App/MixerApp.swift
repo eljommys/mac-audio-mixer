@@ -48,6 +48,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
                 }
                 return
             }
+            if arguments.first == "latency" {
+                SelfTest.runLatency(arguments: Array(arguments.dropFirst()))
+                return
+            }
             if arguments.first == "screenshots" {
                 Screenshots.run()
                 return
@@ -201,6 +205,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private func showMixer() {
         guard !isMixerShown else { return }
         updateIconVisibility()
+        model.refreshNow()
 
         if !presentation.isIconHidden, let button = statusItem?.button {
             NSApp.activate(ignoringOtherApps: true)
