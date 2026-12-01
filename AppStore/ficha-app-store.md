@@ -315,21 +315,26 @@ open -n -W "build/Build/Products/Debug/Audio Mixer.app" --args --selftest screen
 
 ## 8 · Subir la compilación
 
-En Xcode: *Product* → *Archive* → *Distribute App* → *App Store Connect* →
-*Upload*. O desde la terminal:
+Un solo comando archiva, firma para la Mac App Store y sube:
 
 ```bash
-scripts/test.sh
-scripts/build.sh Release
-xcodebuild -project Mixer.xcodeproj -scheme Mixer -configuration Release \
-  -archivePath build/Mixer.xcarchive archive
-open build/Mixer.xcarchive   # se abre en el Organizer → Distribute App
+scripts/upload.sh
 ```
 
-El proyecto de Xcode se sigue llamando `Mixer` por dentro; la app que se genera
-es `Audio Mixer.app`. Tarda unos minutos en procesarse. Cuando aparezca,
-selecciónala en *Build* dentro de la versión 1.0, guarda y pulsa **Add for
-Review**.
+Usa la cuenta que tienes añadida en Xcode (*Ajustes* → *Cuentas*), que es la misma
+con la que ya publicabas desde Xcode. Xcode crea solo el certificado de
+distribución y el perfil la primera vez. Antes de archivar pasa los tests y
+comprueba los límites de la ficha.
+
+**Cada subida necesita un número de compilación nuevo.** Apple rechaza una
+compilación con el mismo número que otra ya subida. Antes de volver a subir, sube
+`CURRENT_PROJECT_VERSION` en `project.yml` (1 → 2 → 3…). `MARKETING_VERSION`
+(`1.0.0`) solo cambia cuando publicas una versión nueva para los usuarios.
+
+La compilación tarda unos minutos en procesarse. Cuando aparezca, selecciónala en
+*Build* dentro de la versión 1.0, guarda y pulsa **Add for Review**.
+
+La 1.0.0 (1) se subió el 1 de diciembre de 2026.
 
 ---
 
@@ -376,9 +381,6 @@ TestFlight **caduca a los 90 días**.
 
 ## Lo que falta para poder enviar
 
-1. **Registrar el Bundle ID** `com.rackslabs.mixer` y crear la app en App Store
-   Connect.
-2. **Subir la compilación** (sección 8).
-
-Todo lo demás de este documento es copiar y pegar: las URL de soporte y
-privacidad ya funcionan y las capturas están en `capturas/`.
+El Bundle ID está registrado, la app creada y la compilación 1.0.0 (1) subida. Queda
+rellenar los formularios con lo de este documento, que es copiar y pegar: las URL
+de soporte y privacidad ya funcionan y las capturas están en `capturas/`.

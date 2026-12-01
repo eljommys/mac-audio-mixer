@@ -68,3 +68,4 @@ El atajo usa la API de atajos de Carbon, que funciona dentro del sandbox sin per
 - `AppStore/assets/`: icono y logo a 1024 px. El icono se dibuja con `scripts/make-icon.swift`.
 - `docs/`: páginas de soporte y privacidad para GitHub Pages.
 - `scripts/install.sh`: compila en Release, instala en `/Applications` y abre la app.
+- `scripts/upload.sh`: archiva, firma y sube la compilación a App Store Connect con la cuenta de Xcode.
