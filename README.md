@@ -8,6 +8,8 @@ Mezclador de volumen por aplicación para macOS, en la barra de menús. En ingl�
 - Las teclas de volumen del teclado suben y bajan todos los dispositivos activos.
 - Se abre desde el icono de la barra de menús, con un atajo global (por defecto **⌃⌥V**, se cambia en el propio mezclador) o volviendo a abrir la app.
 
+**Descarga:** https://eljommys.github.io/mac-audio-mixer/ (gratis, firmada y notarizada por Apple).
+
 Requiere macOS 14.2 o posterior. No instala drivers ni extensiones: usa la API pública de Core Audio (*process taps*) y funciona dentro del sandbox.
 
 ## Compilar
@@ -69,3 +71,4 @@ El atajo usa la API de atajos de Carbon, que funciona dentro del sandbox sin per
 - `docs/`: páginas de soporte y privacidad para GitHub Pages.
 - `scripts/install.sh`: compila en Release, instala en `/Applications` y abre la app.
 - `scripts/upload.sh`: archiva, firma y sube la compilación a App Store Connect con la cuenta de Xcode.
+- `scripts/release-dmg.sh`: firma con Developer ID, notariza con Apple y crea el DMG de descarga en `docs/descargas/`, que GitHub Pages publica en https://eljommys.github.io/mac-audio-mixer/. Actualiza también el enlace de la página.
