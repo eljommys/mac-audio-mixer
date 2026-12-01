@@ -235,7 +235,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.rackslabs.mixer;
-				PRODUCT_NAME = Mixer;
+				PRODUCT_NAME = "Audio Mixer";
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -254,7 +254,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.rackslabs.mixer;
-				PRODUCT_NAME = Mixer;
+				PRODUCT_NAME = "Audio Mixer";
 				SDKROOT = macosx;
 			};
 			name = Release;

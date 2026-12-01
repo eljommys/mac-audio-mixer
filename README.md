@@ -1,6 +1,6 @@
-# Mixer
+# Mezclador de audio by Racks
 
-Mezclador de volumen por aplicación para macOS, en la barra de menús.
+Mezclador de volumen por aplicación para macOS, en la barra de menús. En inglés se llama *Audio Mixer by Racks*; en el Mac aparece como «Mezclador de audio» o «Audio Mixer», según el idioma del sistema.
 
 - Cada app que emite sonido aparece sola en la lista, con su propio volumen y silencio.
 - Cambia de dispositivo de salida con un clic, o saca el audio por varios a la vez.
@@ -15,14 +15,14 @@ Requiere macOS 14.2 o posterior. No instala drivers ni extensiones: usa la API p
 Hace falta Xcode y [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
 
 ```bash
-scripts/build.sh            # compila en Debug → build/Build/Products/Debug/Mixer.app
+scripts/build.sh            # compila en Debug → "build/Build/Products/Debug/Audio Mixer.app"
 scripts/build.sh Release    # compila en Release
 scripts/test.sh             # tests de la lógica de audio
 ```
 
 También se puede abrir `Mixer.xcodeproj` en Xcode. El proyecto se genera desde `project.yml`; tras cambiarlo, ejecuta `xcodegen generate`.
 
-El nombre de la app y su identificador (`com.rackslabs.mixer`) se definen únicamente en `project.yml`.
+El identificador (`com.rackslabs.mixer`) y el nombre en inglés se definen en `project.yml`; el nombre en español, en `App/InfoPlist.xcstrings`.
 
 ## Cómo funciona
 

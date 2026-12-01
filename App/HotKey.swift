@@ -123,7 +123,7 @@ final class HotKey {
     }
 }
 
-/// El atajo que abre Mixer: el que ha elegido el usuario, guardado entre sesiones.
+/// El atajo que abre el mezclador: el que ha elegido el usuario, guardado entre sesiones.
 @Observable
 final class HotKeySettings {
     static let shared = HotKeySettings()

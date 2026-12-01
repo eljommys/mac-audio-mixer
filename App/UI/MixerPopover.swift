@@ -69,7 +69,7 @@ private struct WelcomeCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Mixer vive aquí, en la barra de menús")
+            Text("El mezclador vive aquí, en la barra de menús")
                 .font(.headline)
             Text("Cada app que suene aparecerá sola en la lista. La primera vez que cambies el volumen de una, macOS te pedirá permiso para acceder al audio del sistema: hace falta para ajustarlo. El sonido no se graba ni sale de tu Mac.")
                 .font(.callout)
@@ -104,11 +104,11 @@ private struct WelcomeCard: View {
 private struct HiddenIconCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Label("El icono de Mixer está detrás de la cámara", systemImage: "eye.slash")
+            Label("El icono del mezclador está detrás de la cámara", systemImage: "eye.slash")
                 .font(.headline)
             Group {
                 if let shortcut = HotKeySettings.shared.displayString {
-                    Text("La barra de menús está llena y macOS esconde los iconos que no caben. Abre Mixer cuando quieras con \(shortcut), o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses.")
+                    Text("La barra de menús está llena y macOS esconde los iconos que no caben. Abre el mezclador cuando quieras con \(shortcut), o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses.")
                 } else {
                     Text("La barra de menús está llena y macOS esconde los iconos que no caben. Ábrelo desde Spotlight o ponle un atajo abajo, o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses.")
                 }
@@ -128,10 +128,10 @@ private struct AccessBanner: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label("Mixer no está recibiendo audio", systemImage: "exclamationmark.triangle.fill")
+            Label("El mezclador no está recibiendo audio", systemImage: "exclamationmark.triangle.fill")
                 .font(.headline)
                 .symbolRenderingMode(.multicolor)
-            Text("Si hay alguna app sonando, falta el permiso «Grabación de audio del sistema». Actívalo para Mixer en Ajustes del Sistema y vuelve a abrir la app. Mientras tanto no se cambia el volumen de ninguna app.")
+            Text("Si hay alguna app sonando, falta el permiso «Grabación de audio del sistema». Actívalo para Mezclador de audio en Ajustes del Sistema y vuelve a abrir la app. Mientras tanto no se cambia el volumen de ninguna app.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -167,8 +167,15 @@ final class LoginItem {
                 try SMAppService.mainApp.unregister()
             }
         } catch {
-            NSLog("Mixer: no se pudo cambiar el inicio de sesión: \(error.localizedDescription)")
+            NSLog("Audio Mixer: no se pudo cambiar el inicio de sesión: \(error.localizedDescription)")
         }
+        refresh()
+    }
+
+    /// Vuelve a registrar la app si ya estaba activada, para que apunte a la copia que está en marcha.
+    func refreshRegistration() {
+        guard SMAppService.mainApp.status == .enabled else { return }
+        try? SMAppService.mainApp.register()
         refresh()
     }
 
@@ -220,7 +227,7 @@ private struct Footer: View {
                     Divider()
                     // Sin ⌘Q: el panel flotante recibe el teclado aunque estés en otra app, y un ⌘Q pensado
                     // para esa app cerraría Mixer. Salir solo con un clic explícito.
-                    Button("Salir de Mixer") { NSApp.terminate(nil) }
+                    Button("Salir del mezclador") { NSApp.terminate(nil) }
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }

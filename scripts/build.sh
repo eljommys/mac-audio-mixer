@@ -8,4 +8,4 @@ CONFIG="${1:-Debug}"
 xcodegen generate --quiet
 xcodebuild -project Mixer.xcodeproj -scheme Mixer -configuration "$CONFIG" \
   -derivedDataPath build -destination 'platform=macOS' build | grep -E "^\/.*: (error|warning):|^\*\* |^error:" || true
-echo "App: build/Build/Products/$CONFIG/Mixer.app"
+echo "App: build/Build/Products/$CONFIG/Audio Mixer.app"

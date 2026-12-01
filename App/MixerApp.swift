@@ -69,6 +69,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         #endif
 
         UserDefaults.standard.set(Date(), forKey: "diagnostic.lastLaunch")
+        #if !DEBUG
+        // Si el usuario ya pidió abrirla al iniciar sesión, el registro apunta a esta copia de la app
+        // (macOS se queda con la última copia que vio, que puede ser otra instalación o una antigua).
+        LoginItem.shared.refreshRegistration()
+        #endif
         model.start()
         setUpStatusItem()
         setUpPopover()

@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Mixer</string>
+	<string>Audio Mixer</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -24,12 +24,14 @@
 	<false/>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
+	<key>LSHasLocalizedDisplayName</key>
+	<true/>
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>Mixer necesita acceder al audio de las aplicaciones para poder ajustar el volumen de cada una por separado. El sonido no se graba ni sale de tu Mac.</string>
+	<string>Mezclador de audio necesita acceder al audio de las aplicaciones para poder ajustar el volumen de cada una por separado. El sonido no se graba ni sale de tu Mac.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Racks Labs</string>
 </dict>

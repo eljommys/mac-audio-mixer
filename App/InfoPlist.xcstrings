@@ -7,13 +7,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mixer"
+            "value": "Mezclador de audio"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mixer"
+            "value": "Audio Mixer"
           }
         }
       }
@@ -24,13 +24,13 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mixer necesita acceder al audio de las aplicaciones para poder ajustar el volumen de cada una por separado. El sonido no se graba ni sale de tu Mac."
+            "value": "Mezclador de audio necesita acceder al audio de las aplicaciones para poder ajustar el volumen de cada una por separado. El sonido no se graba ni sale de tu Mac."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mixer needs access to the audio of your apps so it can adjust the volume of each one separately. Sound is never recorded and never leaves your Mac."
+            "value": "Audio Mixer needs access to the audio of your apps so it can adjust the volume of each one separately. Sound is never recorded and never leaves your Mac."
           }
         }
       }

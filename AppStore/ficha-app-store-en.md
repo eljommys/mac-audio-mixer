@@ -29,19 +29,19 @@ palabras clave.
 
 | Field         | Value                                |
 | ------------- | ------------------------------------ |
-| Name (30)     | `Mixbar: Per-App Volume` — 22        |
+| Name (30)     | `Audio Mixer by Racks` — 20          |
 | Subtitle (30) | `Every app at its own volume` — 27   |
 
 ### Name · límite 30
 
 ```
-Mixbar: Per-App Volume
+Audio Mixer by Racks
 ```
 
-Misma lógica que el nombre español: la marca delante y lo que hace detrás, para
-la búsqueda. *Per-app volume* es literalmente como lo busca la gente en inglés
-(«per app volume control mac»). Si cambias la marca en la ficha española, cámbiala
-aquí también.
+Misma lógica que el nombre español: lo que es delante, para la búsqueda, y la
+marca detrás, que es lo que lo hace único. En un Mac en inglés la app aparece como
+**«Audio Mixer»**, así que el nombre de la tienda y el del Mac coinciden, que es lo
+que pide la directriz 2.3.8.
 
 ### Subtitle · límite 30
 
@@ -68,7 +68,7 @@ Se puede cambiar sin pasar por revisión, igual que el español.
 ```
 Turn the music down without touching your call. Every app at its own volume.
 
-Mixbar adds the volume mixer your Mac was missing to the menu bar. Every app that plays sound shows up in the list on its own, with nothing to set up. Move its slider and only that app changes.
+Audio Mixer adds what your Mac was missing to the menu bar: a volume control for every app. Every app that plays sound shows up in the list on its own, with nothing to set up. Move its slider and only that app changes.
 
 PER-APP VOLUME
 • A slider and a mute button for every app.
@@ -88,13 +88,13 @@ ALWAYS AT HAND
 • If the MacBook camera notch hides its icon, the shortcut still opens it.
 • Can open automatically at login.
 
-LIGHT AND PRIVATE
+LIGHT, FREE AND PRIVATE
 • No drivers or system extensions: it uses the audio technology built into macOS.
 • It only steps in for the apps whose volume you change. Everything else plays exactly as before.
 • Sound is processed on your Mac in real time: never recorded, never stored, never sent anywhere.
-• No accounts, no ads, no subscription and no data collection.
+• Free, with no accounts, no ads and no data collection.
 
-The first time you change an app's volume, macOS asks you to let Mixbar access system audio. This is needed to adjust it.
+The first time you change an app's volume, macOS asks for permission to access system audio. This is needed to adjust it.
 
 Requires macOS 14.2 or later.
 ```
@@ -103,7 +103,7 @@ Mismas dos reglas que en español. Las primeras líneas son lo único que se ve
 antes del «more», por eso el gancho está arriba. Y los titulares van en
 mayúsculas porque el campo no admite Markdown.
 
-No es una traducción literal: «Mixbar solo interviene en las apps…» sería *only
+No es una traducción literal: «solo interviene en las apps…» sería *only
 intervenes*, que en inglés suena a algo invasivo. *Steps in* dice lo mismo sin
 alarmar a nadie, y en una app que pide permiso de audio eso importa.
 
@@ -112,12 +112,13 @@ alarmar a nadie, y en una app que pide permiso de audio eso importa.
 ### Keywords · límite 100
 
 ```
-mixer,audio,sound,speakers,headphones,output,mute,menu bar,sound control,loudness,fader
+sound,speakers,headphones,output,mute,menu bar,sound control,loudness,fader,devices,per-app
 ```
 
 Separadas por comas y sin espacios. Como en español, **no se repiten las palabras
-del nombre ni del subtítulo** —`volume`, `app`, `per`, `every`—: Apple ya indexa
-desde ahí.
+del nombre ni del subtítulo** —`audio`, `mixer`, `volume`, `app`—: Apple ya
+indexa desde ahí. `per-app` sí entra: es como se busca («per-app volume mac») y
+no está escrito así en ningún otro campo.
 
 `fader` y `loudness` son propias del inglés: *fader* es como se llama el
 deslizador de una mesa de mezclas y lo usa quien viene del audio profesional, y
@@ -145,7 +146,7 @@ Los textos de TestFlight que ven los testers también son localizables.
 ### Beta App Description · límite 4000
 
 ```
-Mixbar is a per-app volume mixer for the Mac menu bar. Every app that plays sound shows up on its own with its own slider, and you can play through several output devices at once.
+Audio Mixer is a per-app volume control for the Mac menu bar. Every app that plays sound shows up on its own with its own slider, and you can play through several output devices at once.
 
 What I want to check before shipping it is that it holds up in the real world: different Macs, Bluetooth headphones, HDMI displays, and apps that play audio in very different ways (browsers, Music, video calls).
 

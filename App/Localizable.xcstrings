@@ -193,18 +193,50 @@
         }
       }
     },
-    "El icono de Mixer está detrás de la cámara": {
+    "El icono del mezclador está detrás de la cámara": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Mixer icon is behind the camera"
+            "value": "The Audio Mixer icon is behind the camera"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El icono de Mixer está detrás de la cámara"
+            "value": "El icono del mezclador está detrás de la cámara"
+          }
+        }
+      }
+    },
+    "El mezclador no está recibiendo audio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio Mixer is not receiving audio"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El mezclador no está recibiendo audio"
+          }
+        }
+      }
+    },
+    "El mezclador vive aquí, en la barra de menús": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio Mixer lives here, in the menu bar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El mezclador vive aquí, en la barra de menús"
           }
         }
       }
@@ -225,18 +257,18 @@
         }
       }
     },
-    "La barra de menús está llena y macOS esconde los iconos que no caben. Abre Mixer cuando quieras con %@, o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses.": {
+    "La barra de menús está llena y macOS esconde los iconos que no caben. Abre el mezclador cuando quieras con %@, o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your menu bar is full and macOS hides the icons that don't fit. Open Mixer any time with %@, or make room: hold ⌘ and drag the icons you don't use out of the menu bar."
+            "value": "Your menu bar is full and macOS hides the icons that don't fit. Open Audio Mixer any time with %@, or make room: hold ⌘ and drag the icons you don't use out of the menu bar."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La barra de menús está llena y macOS esconde los iconos que no caben. Abre Mixer cuando quieras con %@, o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses."
+            "value": "La barra de menús está llena y macOS esconde los iconos que no caben. Abre el mezclador cuando quieras con %@, o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses."
           }
         }
       }
@@ -269,38 +301,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mezclador de volumen"
-          }
-        }
-      }
-    },
-    "Mixer no está recibiendo audio": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mixer is not receiving audio"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mixer no está recibiendo audio"
-          }
-        }
-      }
-    },
-    "Mixer vive aquí, en la barra de menús": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mixer lives here, in the menu bar"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mixer vive aquí, en la barra de menús"
           }
         }
       }
@@ -513,34 +513,34 @@
         }
       }
     },
-    "Salir de Mixer": {
+    "Salir del mezclador": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quit Mixer"
+            "value": "Quit Audio Mixer"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salir de Mixer"
+            "value": "Salir del mezclador"
           }
         }
       }
     },
-    "Si hay alguna app sonando, falta el permiso «Grabación de audio del sistema». Actívalo para Mixer en Ajustes del Sistema y vuelve a abrir la app. Mientras tanto no se cambia el volumen de ninguna app.": {
+    "Si hay alguna app sonando, falta el permiso «Grabación de audio del sistema». Actívalo para Mezclador de audio en Ajustes del Sistema y vuelve a abrir la app. Mientras tanto no se cambia el volumen de ninguna app.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If an app is playing sound, the “System Audio Recording” permission is missing. Turn it on for Mixer in System Settings and reopen the app. Until then, no app's volume is changed."
+            "value": "If an app is playing sound, the “System Audio Recording” permission is missing. Turn it on for Audio Mixer in System Settings and reopen the app. Until then, no app's volume is changed."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Si hay alguna app sonando, falta el permiso «Grabación de audio del sistema». Actívalo para Mixer en Ajustes del Sistema y vuelve a abrir la app. Mientras tanto no se cambia el volumen de ninguna app."
+            "value": "Si hay alguna app sonando, falta el permiso «Grabación de audio del sistema». Actívalo para Mezclador de audio en Ajustes del Sistema y vuelve a abrir la app. Mientras tanto no se cambia el volumen de ninguna app."
           }
         }
       }
