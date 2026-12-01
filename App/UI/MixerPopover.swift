@@ -194,8 +194,9 @@ private struct Footer: View {
                 }
                 Text("Abrir Mixer: \(HotKey.displayString)")
                 Divider()
+                // Sin ⌘Q: el panel flotante recibe el teclado aunque estés en otra app, y un ⌘Q pensado
+                // para esa app cerraría Mixer. Salir solo con un clic explícito.
                 Button("Salir de Mixer") { NSApp.terminate(nil) }
-                    .keyboardShortcut("q")
             } label: {
                 Image(systemName: "ellipsis.circle")
             }

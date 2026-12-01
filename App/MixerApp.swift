@@ -63,6 +63,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         }
         #endif
 
+        UserDefaults.standard.set(Date(), forKey: "diagnostic.lastLaunch")
         model.start()
         setUpStatusItem()
         setUpPopover()
@@ -91,6 +92,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        // Diagnóstico: si la app desaparece sin esta marca, no fue un cierre normal.
+        UserDefaults.standard.set(Date(), forKey: "diagnostic.lastNormalQuit")
         // Al desmontar las cadenas, cada app vuelve a sonar por su vía normal.
         model.shutdown()
     }
