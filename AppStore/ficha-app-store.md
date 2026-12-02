@@ -148,7 +148,7 @@ SIEMPRE A MANO
 • Vive en la barra de menús, sin icono en el Dock.
 • Ábrelo desde cualquier sitio con el atajo de teclado que tú elijas.
 • Si la cámara del MacBook tapa su icono, el atajo lo sigue abriendo.
-• Puede abrirse solo al iniciar sesión.
+• Puede quedarse siempre abierto: se abre al iniciar sesión y vuelve solo si algo lo cierra.
 
 LIGERO, GRATIS Y PRIVADO
 • No instala drivers ni extensiones del sistema: usa la tecnología de audio integrada en macOS.
@@ -259,7 +259,7 @@ On MacBooks with a camera notch and a full menu bar, macOS may hide the icon beh
 
 5. EXTERNAL SERVICES
 None. The app has no backend and no network entitlement: it cannot connect to the internet. It contains no analytics, advertising, crash reporting, authentication, payment or AI service.
-Everything runs on-device with Apple frameworks: Core Audio process taps (AudioHardwareCreateProcessTap) to apply each app's volume, Carbon RegisterEventHotKey for the global shortcut, and SMAppService for the optional launch at login.
+Everything runs on-device with Apple frameworks: Core Audio process taps (AudioHardwareCreateProcessTap) to apply each app's volume, Carbon RegisterEventHotKey for the global shortcut, and SMAppService for the optional "Keep always running" setting: a launch agent inside the app bundle that opens the app at login and reopens it if it quits unexpectedly. It is registered only when the user turns it on, and "Quit" in the app always quits for good.
 Audio is processed in memory in real time and played back immediately. It is never recorded, stored or transmitted. With a single output device, apps left at 100% are not tapped at all. Preferences are stored locally in the app's sandbox container.
 The app is fully sandboxed, uses no private APIs, and installs no drivers, kernel extensions or helpers. It does not use Accessibility or Input Monitoring.
 

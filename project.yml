@@ -26,7 +26,15 @@ targets:
     type: application
     platform: macOS
     sources:
-      - App
+      - path: App
+        excludes:
+          - "LaunchAgents/**"
+      # El agente de «siempre abierto» va dentro del paquete, donde lo busca SMAppService.
+      - path: App/LaunchAgents/com.rackslabs.mixer.agent.plist
+        buildPhase:
+          copyFiles:
+            destination: wrapper
+            subpath: Contents/Library/LaunchAgents
     dependencies:
       - package: AudioCore
     settings:

@@ -46,6 +46,14 @@ Dos decisiones que conviene conocer:
 
 La primera vez que se cambia el volumen de una app, macOS pide permiso para acceder al audio del sistema. Antes de silenciar nada, Mixer comprueba que de verdad recibe sonido; si no lo recibe, avisa y deja todas las apps como estaban. El audio no se graba ni sale del equipo.
 
+## Siempre abierta
+
+La casilla «Mantener siempre abierto» registra un agente de macOS (`SMAppService.agent`, archivo `App/LaunchAgents/com.rackslabs.mixer.agent.plist`) que abre la app al iniciar sesión y la vuelve a abrir si se cierra por cualquier motivo: un fallo, otra app que la cierra o el sistema. La única forma de cerrarla del todo es «Salir del mezclador», que termina con código 0; cualquier otro cierre termina con 1 y macOS la reabre en segundos.
+
+Solo hay una copia en marcha: la que vigila macOS. Si se abre otra a mano, le pide mostrar el mezclador y se cierra.
+
+La app guarda un registro técnico en su contenedor (`~/Library/Containers/com.rackslabs.mixer/Data/Library/Application Support/Audio Mixer/registro.log`): arranques, cierres con su motivo, señales, reposo y la posición del icono. `vivo.txt`, en la misma carpeta, se actualiza cada minuto y dice hasta cuándo estuvo viva.
+
 ## Mac con notch
 
 Cuando la barra de menús está llena, macOS esconde detrás de la cámara los iconos que no caben, sin avisar. Mixer lo detecta comparando la posición de su icono con las zonas visibles a cada lado del notch (`NSScreen.auxiliaryTopLeftArea` / `auxiliaryTopRightArea`). En ese caso:
@@ -53,6 +61,8 @@ Cuando la barra de menús está llena, macOS esconde detrás de la cámara los i
 - el mezclador se abre en un panel flotante arriba a la derecha en lugar de colgar del icono;
 - el panel avisa de que el icono está escondido y explica cómo hacer sitio (⌘ + arrastrar fuera los iconos que no se usen);
 - la primera vez que lo detecta, se abre solo para que se sepa cómo llegar a la app.
+
+Para que no llegue a pasar, la primera vez la app coloca su icono a la derecha, junto al Centro de Control, que es la zona que nunca tapa la cámara. Si el usuario lo mueve (⌘ + arrastrar), macOS recuerda su posición.
 
 El atajo usa la API de atajos de Carbon, que funciona dentro del sandbox sin permisos de Accesibilidad. Se elige en el pie del mezclador; si otra app ya usa la combinación, avisa y conserva la anterior. El panel se cierra al hacer clic fuera o con Esc.
 

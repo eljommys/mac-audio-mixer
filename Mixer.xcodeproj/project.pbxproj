@@ -21,11 +21,27 @@
 		CBDBA464E755409A383ACAA6 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8C5B47BCD1479BEDF274FDE9 /* InfoPlist.xcstrings */; };
 		CE99EAD5B8034812628F6BCD /* HotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52F7A8B0520ED7D5DE4C7E7 /* HotKey.swift */; };
 		CEC542864DE332A5F946FC3E /* MixerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B3D03765AA453A8E7DC725 /* MixerApp.swift */; };
+		DC53471F786FAEA7CD0A2ECF /* KeepAlive.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD70AF74D381E5880480CF4F /* KeepAlive.swift */; };
 		DF391B9F4C9833C5C48F8E45 /* ShortcutRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AC1292115860ACACC2FB0F8 /* ShortcutRecorder.swift */; };
+		E12025DCE251CD5FE446098A /* com.rackslabs.mixer.agent.plist in CopyFiles */ = {isa = PBXBuildFile; fileRef = 0BC860B0B35FCD8AD5A83C14 /* com.rackslabs.mixer.agent.plist */; };
 		F526FF2C8BF28832ED7E9A37 /* MixerPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C332B05A911EC0B8D24EA1C3 /* MixerPanel.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		9CB8913FFF7089973EDA7B79 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Library/LaunchAgents;
+			dstSubfolderSpec = 1;
+			files = (
+				E12025DCE251CD5FE446098A /* com.rackslabs.mixer.agent.plist in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		0BC860B0B35FCD8AD5A83C14 /* com.rackslabs.mixer.agent.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = com.rackslabs.mixer.agent.plist; sourceTree = "<group>"; };
 		32BA3CEE897AE95924D57DB5 /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
 		340CC3E792F7DCE32876DB12 /* StatusItemPlacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemPlacement.swift; sourceTree = "<group>"; };
 		3EE699BBE03FB46A09CD7D5C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -38,6 +54,7 @@
 		8A1EC4ECCC4466D3E01A26BF /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		8C5B47BCD1479BEDF274FDE9 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		A0B3D03765AA453A8E7DC725 /* MixerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MixerApp.swift; sourceTree = "<group>"; };
+		AD70AF74D381E5880480CF4F /* KeepAlive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepAlive.swift; sourceTree = "<group>"; };
 		B52F7A8B0520ED7D5DE4C7E7 /* HotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKey.swift; sourceTree = "<group>"; };
 		B7058C0322655A8BBFD716F4 /* Mixer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mixer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C332B05A911EC0B8D24EA1C3 /* MixerPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MixerPanel.swift; sourceTree = "<group>"; };
@@ -83,6 +100,7 @@
 				B52F7A8B0520ED7D5DE4C7E7 /* HotKey.swift */,
 				D5A8461B0586B052755A27C0 /* Info.plist */,
 				8C5B47BCD1479BEDF274FDE9 /* InfoPlist.xcstrings */,
+				AD70AF74D381E5880480CF4F /* KeepAlive.swift */,
 				8A1EC4ECCC4466D3E01A26BF /* Localizable.xcstrings */,
 				7495A06ED97CCF3EB67EBC64 /* Mixer.entitlements */,
 				A0B3D03765AA453A8E7DC725 /* MixerApp.swift */,
@@ -90,9 +108,18 @@
 				C52C4F521D78E7D3BE28276B /* PrivacyInfo.xcprivacy */,
 				340CC3E792F7DCE32876DB12 /* StatusItemPlacement.swift */,
 				D57EDF3033529645B5EDFCE5 /* Debug */,
+				9095F80A35D9133CF9ECF1BC /* LaunchAgents */,
 				A24927E0DD810CFB905D5ED5 /* UI */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		9095F80A35D9133CF9ECF1BC /* LaunchAgents */ = {
+			isa = PBXGroup;
+			children = (
+				0BC860B0B35FCD8AD5A83C14 /* com.rackslabs.mixer.agent.plist */,
+			);
+			path = LaunchAgents;
 			sourceTree = "<group>";
 		};
 		A24927E0DD810CFB905D5ED5 /* UI */ = {
@@ -133,6 +160,7 @@
 			buildPhases = (
 				56DB20DDF184E2462612A7E9 /* Sources */,
 				A91DD34CE97A1CCF35244F2D /* Resources */,
+				9CB8913FFF7089973EDA7B79 /* CopyFiles */,
 				0219E6C889C7FAB377BDDA0D /* Frameworks */,
 			);
 			buildRules = (
@@ -208,6 +236,7 @@
 				77039DD92C11E65830995592 /* Controls.swift in Sources */,
 				593E7E51A43C576041AC6AB4 /* DeviceSection.swift in Sources */,
 				CE99EAD5B8034812628F6BCD /* HotKey.swift in Sources */,
+				DC53471F786FAEA7CD0A2ECF /* KeepAlive.swift in Sources */,
 				CEC542864DE332A5F946FC3E /* MixerApp.swift in Sources */,
 				F526FF2C8BF28832ED7E9A37 /* MixerPanel.swift in Sources */,
 				37480AC4C7A154B7965AA350 /* MixerPopover.swift in Sources */,

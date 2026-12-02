@@ -4,6 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 APP="Audio Mixer.app"
 scripts/build.sh Release
+# Con «siempre abierto», macOS reabriría la app al cerrarla: primero se descarga el agente (la app lo
+# vuelve a registrar sola al abrirse), y luego se cierra cualquier copia que quede.
+launchctl bootout "gui/$(id -u)/com.rackslabs.mixer.agent" 2>/dev/null || true
 pkill -x "Audio Mixer" 2>/dev/null && sleep 0.5 || true
 pkill -x Mixer 2>/dev/null && sleep 0.5 || true   # nombre de las primeras versiones
 rm -rf "/Applications/$APP" /Applications/Mixer.app

@@ -1,6 +1,5 @@
 import AppKit
 import AudioCore
-import ServiceManagement
 import SwiftUI
 
 /// La ventana del mezclador que se abre desde la barra de menús.
@@ -83,8 +82,9 @@ private struct WelcomeCard: View {
             }
             HStack {
                 // Una app de barra de menús solo sirve si está en marcha: se ofrece, pero lo decide el usuario.
+                // Se abre al iniciar sesión y macOS la reabre si se cierra por algo que no sea «Salir».
                 if !LoginItem.shared.isEnabled {
-                    Button("Abrir siempre al iniciar sesión") {
+                    Button("Mantener siempre abierto") {
                         LoginItem.shared.set(true)
                         dismiss()
                     }
@@ -151,41 +151,6 @@ private struct AccessBanner: View {
     }
 }
 
-// MARK: Inicio de sesión
-
-/// Si la app se abre sola al iniciar sesión. Lo decide siempre el usuario.
-@Observable
-final class LoginItem {
-    static let shared = LoginItem()
-    private(set) var isEnabled = SMAppService.mainApp.status == .enabled
-
-    func set(_ enabled: Bool) {
-        do {
-            if enabled {
-                try SMAppService.mainApp.register()
-            } else {
-                try SMAppService.mainApp.unregister()
-            }
-        } catch {
-            NSLog("Audio Mixer: no se pudo cambiar el inicio de sesión: \(error.localizedDescription)")
-        }
-        refresh()
-    }
-
-    /// Vuelve a registrar la app si ya estaba activada, para que apunte a la copia que está en marcha.
-    func refreshRegistration() {
-        guard SMAppService.mainApp.status == .enabled else { return }
-        try? SMAppService.mainApp.register()
-        refresh()
-    }
-
-    /// El usuario también puede cambiarlo desde Ajustes del Sistema.
-    func refresh() {
-        let enabled = SMAppService.mainApp.status == .enabled
-        if enabled != isEnabled { isEnabled = enabled }
-    }
-}
-
 // MARK: Pie
 
 private struct Footer: View {
@@ -208,7 +173,7 @@ private struct Footer: View {
             }
 
             HStack {
-                Toggle("Abrir al iniciar sesión", isOn: Binding(
+                Toggle("Mantener siempre abierto", isOn: Binding(
                     get: { loginItem.isEnabled },
                     set: { loginItem.set($0) }
                 ))
@@ -227,7 +192,10 @@ private struct Footer: View {
                     Divider()
                     // Sin ⌘Q: el panel flotante recibe el teclado aunque estés en otra app, y un ⌘Q pensado
                     // para esa app cerraría Mixer. Salir solo con un clic explícito.
-                    Button("Salir del mezclador") { NSApp.terminate(nil) }
+                    Button("Salir del mezclador") {
+                        AppLifecycle.shared.userRequestedQuit = true
+                        NSApp.terminate(nil)
+                    }
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }

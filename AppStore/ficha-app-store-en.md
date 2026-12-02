@@ -86,7 +86,7 @@ ALWAYS AT HAND
 • Lives in the menu bar, with no Dock icon.
 • Open it from anywhere with a keyboard shortcut you choose.
 • If the MacBook camera notch hides its icon, the shortcut still opens it.
-• Can open automatically at login.
+• Can stay always running: it opens at login and comes back on its own if something closes it.
 
 LIGHT, FREE AND PRIVATE
 • No drivers or system extensions: it uses the audio technology built into macOS.

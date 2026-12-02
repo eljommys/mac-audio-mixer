@@ -72,12 +72,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         }
         #endif
 
-        UserDefaults.standard.set(Date(), forKey: "diagnostic.lastLaunch")
-        #if !DEBUG
-        // Si el usuario ya pidió abrirla al iniciar sesión, el registro apunta a esta copia de la app
-        // (macOS se queda con la última copia que vio, que puede ser otra instalación o una antigua).
-        LoginItem.shared.refreshRegistration()
-        #endif
+        // Una sola copia en marcha, registro técnico y vigilancia de macOS («siempre abierto»).
+        let proceed = AppLifecycle.shared.startUp(
+            onShow: { [weak self] in self?.showMixer() },
+            onShutdown: { [weak self] in self?.model.shutdown() }
+        )
+        guard proceed else { exit(0) }
         model.start()
         setUpStatusItem()
         setUpPopover()
@@ -106,15 +106,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        // Diagnóstico: si la app desaparece sin esta marca, no fue un cierre normal.
-        UserDefaults.standard.set(Date(), forKey: "diagnostic.lastNormalQuit")
         // Al desmontar las cadenas, cada app vuelve a sonar por su vía normal.
         model.shutdown()
+        // Solo «Salir del mezclador» (o apagar el Mac) termina con 0. Cualquier otro cierre termina
+        // con 1, y macOS reabre la app si «siempre abierto» está activo.
+        let code = AppLifecycle.shared.exitCodeForTermination()
+        if code != 0 { exit(code) }
     }
 
     // MARK: Barra de menús
 
+    private static let statusItemName = "com.rackslabs.mixer.statusitem"
+
     private func setUpStatusItem() {
+        // macOS coloca los iconos nuevos a la izquierda del todo; con la barra llena, en un Mac con notch
+        // eso es detrás de la cámara. La primera vez se coloca a la derecha, junto al Centro de Control,
+        // que nunca queda tapado. Si el usuario lo mueve (⌘ + arrastrar), macOS guarda su posición.
+        let positionKey = "NSStatusItem Preferred Position \(Self.statusItemName)"
+        if UserDefaults.standard.object(forKey: positionKey) == nil {
+            UserDefaults.standard.set(250.0, forKey: positionKey)
+        }
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = item.button {
             let image = NSImage(
@@ -128,7 +139,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             button.action = #selector(togglePopoverFromIcon)
         }
         item.behavior = []
-        item.autosaveName = "com.rackslabs.mixer.statusitem"
+        item.autosaveName = Self.statusItemName
         statusItem = item
 
         // La barra se recoloca al abrir o cerrar otras apps con icono, o al cambiar de pantalla.
@@ -148,12 +159,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         }
     }
 
+    private var lastLoggedIconState: String?
+
     private func updateIconVisibility() {
         let hidden = StatusItemPlacement.isHidden(statusItem?.button)
         if presentation.isIconHidden != hidden {
             presentation.isIconHidden = hidden
         }
+        // Registro: ayuda a distinguir «la app se cerró» de «el icono está escondido tras la cámara».
+        // Se anota cuando el estado lleva un segundo estable (al colocarse, macOS lo mueve varias veces).
+        iconLogWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            let hidden = StatusItemPlacement.isHidden(self.statusItem?.button)
+            let x = self.statusItem?.button?.window.map { Int($0.frame.midX) }
+            let state = hidden
+                ? "icono oculto (tras la cámara o fuera de pantalla), x=\(x.map(String.init) ?? "?")"
+                : "icono visible, x=\(x.map(String.init) ?? "?")"
+            if state != self.lastLoggedIconState {
+                self.lastLoggedIconState = state
+                Diagnostics.log(state)
+            }
+        }
+        iconLogWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: work)
     }
+
+    private var iconLogWork: DispatchWorkItem?
 
     private func setUpPopover() {
         popover.contentViewController = makeHostingController(inPanel: false)

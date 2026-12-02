@@ -49,38 +49,6 @@
         }
       }
     },
-    "Abrir al iniciar sesión": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open at Login"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir al iniciar sesión"
-          }
-        }
-      }
-    },
-    "Abrir siempre al iniciar sesión": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Always Open at Login"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir siempre al iniciar sesión"
-          }
-        }
-      }
-    },
     "Activar sonido": {
       "localizations": {
         "en": {
@@ -285,6 +253,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "La barra de menús está llena y macOS esconde los iconos que no caben. Ábrelo desde Spotlight o ponle un atajo abajo, o haz sitio: mantén pulsada ⌘ y arrastra fuera de la barra los iconos que no uses."
+          }
+        }
+      }
+    },
+    "Mantener siempre abierto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep always running"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantener siempre abierto"
           }
         }
       }
