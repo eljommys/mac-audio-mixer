@@ -11,6 +11,8 @@ public struct PipelineSpec: Equatable, Sendable {
     public var appGain: Float
     /// Ganancia por software de cada dispositivo de `outputs`.
     public var deviceGains: [Float]
+    /// Retardo que se añade a cada dispositivo de `outputs`, en milisegundos.
+    public var deviceDelaysMs: [Float]
     /// Solo escucha: no silencia la app ni reemite nada. Sirve para comprobar que llega audio.
     public var isProbe: Bool
 
@@ -21,6 +23,7 @@ public struct PipelineSpec: Equatable, Sendable {
         outputs: [OutputDevice],
         appGain: Float,
         deviceGains: [Float],
+        deviceDelaysMs: [Float] = [],
         isProbe: Bool = false
     ) {
         self.key = key
@@ -29,6 +32,7 @@ public struct PipelineSpec: Equatable, Sendable {
         self.outputs = outputs
         self.appGain = appGain
         self.deviceGains = deviceGains
+        self.deviceDelaysMs = deviceDelaysMs
         self.isProbe = isProbe
     }
 
@@ -201,7 +205,8 @@ public final class MixerEngine {
                 waitsForAudio: true,
                 mutesOriginal: !spec.isProbe,
                 appGain: spec.isProbe ? 0 : spec.appGain,
-                deviceGains: spec.deviceGains
+                deviceGains: spec.deviceGains,
+                deviceDelaysMs: spec.deviceDelaysMs
             )
             try pipeline.start()
             entries[spec.key] = Entry(pipeline: pipeline, spec: spec, framesAtArm: 0)
@@ -229,6 +234,10 @@ public final class MixerEngine {
         pipeline.setAppGain(spec.isProbe ? 0 : spec.appGain)
         for (index, gain) in spec.deviceGains.enumerated() {
             pipeline.setDeviceGain(gain, at: index)
+        }
+        for index in spec.outputs.indices {
+            let delay = index < spec.deviceDelaysMs.count ? spec.deviceDelaysMs[index] : 0
+            pipeline.setDeviceDelay(milliseconds: delay, at: index)
         }
     }
 }

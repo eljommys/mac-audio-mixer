@@ -112,9 +112,14 @@ enum Screenshots {
 
     private static let levels: [String: Float] = ["facetime": 0.55, "music": 0.12, "podcasts": 0.4, "safari": 0.3, "tv": 0.45]
 
-    private static func devices(selected: [OutputDevice], volumes: [Float], others: [OutputDevice]) -> [MixerModel.DeviceRow] {
+    private static func devices(selected: [OutputDevice], volumes: [Float], others: [OutputDevice], latencies: [Int] = []) -> [MixerModel.DeviceRow] {
+        let own = selected.indices.map { $0 < latencies.count ? latencies[$0] : 0 }
+        let added = DelaySync.compensation(forLatencies: own)
         let active = selected.enumerated().map { index, device in
-            MixerModel.DeviceRow(device: device, isSelected: true, isPrimary: index == 0, volume: volumes[index], isMuted: false)
+            MixerModel.DeviceRow(
+                device: device, isSelected: true, isPrimary: index == 0, volume: volumes[index], isMuted: false,
+                latencyMs: own[index], addedDelayMs: added[index]
+            )
         }
         let rest = others.map {
             MixerModel.DeviceRow(device: $0, isSelected: false, isPrimary: false, volume: 0.5, isMuted: false)
@@ -150,7 +155,7 @@ enum Screenshots {
                 bullets: [],
                 configure: {
                     $0.showcase(
-                        devices: devices(selected: [speakers, display], volumes: [0.7, 0.45], others: [airpods, homepod]),
+                        devices: devices(selected: [speakers, airpods], volumes: [0.7, 0.45], others: [display, homepod], latencies: [0, 50]),
                         apps: apps(["music": 0.8, "tv": 0.65]),
                         levels: levels
                     )

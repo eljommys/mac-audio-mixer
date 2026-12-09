@@ -12,6 +12,8 @@ extern "C" {
 #define MX_MAX_OUTPUTS 32
 /// Máximo de dispositivos de salida simultáneos.
 #define MX_MAX_DEVICES 8
+/// Retardo máximo por dispositivo, para sincronizar dispositivos lentos (Bluetooth, AirPlay).
+#define MX_MAX_DELAY_MS 2000.0f
 
 /// Estado de una cadena de audio. Opaco: solo se toca con las funciones de abajo.
 typedef struct MXRenderState MXRenderState;
@@ -38,6 +40,10 @@ void mx_configure(MXRenderState *state,
 /// Ganancias objetivo. Se pueden llamar desde cualquier hilo con el audio en marcha.
 void mx_set_app_gain(MXRenderState *state, float gain);
 void mx_set_device_gain(MXRenderState *state, int32_t device, float gain);
+
+/// Retardo que se añade a lo que sale por un dispositivo, en milisegundos (0…MX_MAX_DELAY_MS).
+/// Se puede llamar desde cualquier hilo con el audio en marcha.
+void mx_set_device_delay_ms(MXRenderState *state, int32_t device, float milliseconds);
 
 /// Pico tras la ganancia de la app desde la última lectura (y lo pone a cero).
 float mx_take_peak(MXRenderState *state);

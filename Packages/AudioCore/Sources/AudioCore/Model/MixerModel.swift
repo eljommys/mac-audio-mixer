@@ -16,14 +16,28 @@ public final class MixerModel {
         public var isPrimary: Bool
         public var volume: Float
         public var isMuted: Bool
+        /// Retardo propio del dispositivo que ha indicado el usuario, en milisegundos.
+        public var latencyMs: Int
+        /// Retardo que la app le añade para sincronizarlo con el más lento de los activos.
+        public var addedDelayMs: Int
         public var id: String { device.uid }
 
-        public init(device: OutputDevice, isSelected: Bool, isPrimary: Bool, volume: Float, isMuted: Bool) {
+        public init(
+            device: OutputDevice,
+            isSelected: Bool,
+            isPrimary: Bool,
+            volume: Float,
+            isMuted: Bool,
+            latencyMs: Int = 0,
+            addedDelayMs: Int = 0
+        ) {
             self.device = device
             self.isSelected = isSelected
             self.isPrimary = isPrimary
             self.volume = volume
             self.isMuted = isMuted
+            self.latencyMs = latencyMs
+            self.addedDelayMs = addedDelayMs
         }
     }
 
@@ -197,6 +211,14 @@ public final class MixerModel {
     public func setDeviceMuted(_ uid: String, _ muted: Bool) {
         guard let device = available.first(where: { $0.uid == uid }) else { return }
         writeMute(muted, to: device)
+        recompute()
+    }
+
+    /// Retardo propio de un dispositivo, en milisegundos. El resto de activos se reajusta para ir a la par.
+    public func setDeviceLatency(_ uid: String, milliseconds: Int) {
+        var latencies = settings.deviceLatencies
+        latencies[uid] = DelaySync.clamp(milliseconds)
+        settings.deviceLatencies = latencies
         recompute()
     }
 
@@ -440,6 +462,13 @@ public final class MixerModel {
         let selected = selectedDevices
         let primaryUID = selectedUIDs.first
 
+        // Sincronización: a cada dispositivo activo se le añade la diferencia con el más lento.
+        let latencies = settings.deviceLatencies
+        let compensation = DelaySync.compensation(forLatencies: selected.map { latencies[$0.uid] ?? 0 })
+        let addedDelay = Dictionary(
+            zip(selected.map(\.uid), compensation).map { ($0, $1) }, uniquingKeysWith: { first, _ in first }
+        )
+
         // Dispositivos: primero los activos, en su orden; luego el resto por nombre.
         let rows = available.map { device in
             DeviceRow(
@@ -447,7 +476,9 @@ public final class MixerModel {
                 isSelected: selectedUIDs.contains(device.uid),
                 isPrimary: device.uid == primaryUID,
                 volume: volume(of: device),
-                isMuted: isMuted(device)
+                isMuted: isMuted(device),
+                latencyMs: latencies[device.uid] ?? 0,
+                addedDelayMs: addedDelay[device.uid] ?? 0
             )
         }
         let sorted = rows.sorted { a, b in
@@ -521,7 +552,8 @@ public final class MixerModel {
                     processObjects: group.processObjects,
                     outputs: outputs,
                     appGain: muted.contains(group.id) ? 0 : VolumeMath.gain(forSlider: volumes[group.id] ?? 1),
-                    deviceGains: outputs.map { deviceGains[$0.uid] ?? 1 }
+                    deviceGains: outputs.map { deviceGains[$0.uid] ?? 1 },
+                    deviceDelaysMs: outputs.map { Float(addedDelay[$0.uid] ?? 0) }
                 ))
             }
         }

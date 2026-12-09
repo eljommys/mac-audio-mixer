@@ -101,11 +101,64 @@ private struct DeviceRowView: View {
                     onChange: { model.setDeviceVolume(row.id, $0) }
                 )
                 .padding(.leading, 24)
+
+                // Con varios dispositivos a la vez: cuánto tarda este en sonar, para ir todos a la par.
+                if canDeselect {
+                    DelayControl(model: model, row: row)
+                        .padding(.leading, 24)
+                }
             }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 5)
         .background(isHovering && !row.isSelected ? Color.primary.opacity(0.06) : .clear)
         .onHover { isHovering = $0 }
+    }
+}
+
+/// Retardo propio de un dispositivo (Bluetooth, AirPlay…). La app retrasa los demás activos lo
+/// necesario para que todos suenen a la vez.
+private struct DelayControl: View {
+    let model: MixerModel
+    let row: MixerModel.DeviceRow
+
+    private var latency: Binding<Int> {
+        Binding(
+            get: { row.latencyMs },
+            set: { model.setDeviceLatency(row.id, milliseconds: $0) }
+        )
+    }
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "timer")
+                .foregroundStyle(.secondary)
+                .font(.caption)
+            Text("Retardo")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            TextField("", value: latency, format: .number.grouping(.never))
+                .textFieldStyle(.roundedBorder)
+                .multilineTextAlignment(.trailing)
+                .font(.caption.monospacedDigit())
+                .frame(width: 52)
+                .accessibilityLabel("Retardo de este dispositivo en milisegundos")
+            Text(verbatim: "ms")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Stepper("", value: latency, in: 0...DelaySync.maximumMilliseconds, step: 1)
+                .labelsHidden()
+                .accessibilityLabel("Ajustar el retardo")
+            Spacer(minLength: 4)
+            if row.addedDelayMs > 0 {
+                Text(verbatim: "+\(row.addedDelayMs) ms")
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .help("La app le añade \(row.addedDelayMs) ms para ir a la par con el más lento")
+            }
+        }
+        .controlSize(.small)
+        .help("Cuánto tarda este dispositivo en sonar. La app retrasa los demás para que todos vayan a la par.")
     }
 }

@@ -78,7 +78,7 @@ PER-APP VOLUME
 
 YOUR OUTPUT DEVICES
 • Switch from speakers to headphones with one click.
-• Play through several devices at once, in sync.
+• Play through several devices at once, in sync, compensating for Bluetooth delay.
 • A volume for each device and one master control for all of them.
 • Your keyboard's volume keys move every active device.
 

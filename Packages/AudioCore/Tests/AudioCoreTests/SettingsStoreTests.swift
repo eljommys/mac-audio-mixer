@@ -31,6 +31,7 @@ final class SettingsStoreTests: XCTestCase {
         store.softwareVolumes = ["hdmi": 0.6]
         store.softwareMutedDevices = ["hdmi"]
         store.audioAccessConfirmed = true
+        store.deviceLatencies = ["bluetooth": 50, "headphones": 2, "speakers": 0]
 
         let reloaded = SettingsStore(defaults: defaults)
         XCTAssertEqual(reloaded.appVolumes["com.apple.Music"] ?? 0, 0.4, accuracy: 1e-6)
@@ -40,5 +41,6 @@ final class SettingsStoreTests: XCTestCase {
         XCTAssertEqual(reloaded.softwareVolumes["hdmi"] ?? 0, 0.6, accuracy: 1e-6)
         XCTAssertEqual(reloaded.softwareMutedDevices, ["hdmi"])
         XCTAssertTrue(reloaded.audioAccessConfirmed)
+        XCTAssertEqual(reloaded.deviceLatencies, ["bluetooth": 50, "headphones": 2], "los 0 ms no se guardan")
     }
 }

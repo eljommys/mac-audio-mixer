@@ -11,6 +11,7 @@ public final class SettingsStore {
         static let selectedDevices = "selectedDevices"
         static let softwareVolumes = "softwareVolumes"
         static let softwareMutedDevices = "softwareMutedDevices"
+        static let deviceLatencies = "deviceLatencies"
         static let audioAccessConfirmed = "audioAccessConfirmed"
     }
 
@@ -54,6 +55,15 @@ public final class SettingsStore {
     public var softwareMutedDevices: Set<String> {
         get { stringSet(Key.softwareMutedDevices) }
         set { defaults.set(newValue.sorted(), forKey: Key.softwareMutedDevices) }
+    }
+
+    /// Retardo propio de cada dispositivo (por UID), en milisegundos, tal y como lo indica el usuario.
+    public var deviceLatencies: [String: Int] {
+        get {
+            guard let raw = defaults.dictionary(forKey: Key.deviceLatencies) else { return [:] }
+            return raw.compactMapValues { ($0 as? NSNumber)?.intValue }
+        }
+        set { defaults.set(newValue.filter { $0.value > 0 }, forKey: Key.deviceLatencies) }
     }
 
     // MARK: Permiso

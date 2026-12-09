@@ -88,6 +88,14 @@ final class LoginItem {
     @ObservationIgnored private let agent = SMAppService.agent(plistName: "com.rackslabs.mixer.agent.plist")
     private(set) var isEnabled = false
 
+    private static var isDevelopmentBuild: Bool {
+        #if DEBUG
+        return true
+        #else
+        return false
+        #endif
+    }
+
     /// Esta copia la ha arrancado el agente (y macOS la vigila).
     static var isManagedByLaunchd: Bool {
         ProcessInfo.processInfo.environment["XPC_SERVICE_NAME"] == agentLabel
@@ -126,10 +134,8 @@ final class LoginItem {
     /// Se llama al arrancar una copia que no vigila macOS. Devuelve `true` si se ha pedido a macOS
     /// que arranque la copia vigilada (y esta debe esperar el relevo).
     func adoptIfNeeded() -> Bool {
-        #if DEBUG
         // Una compilación de desarrollo nunca debe quedar registrada como la app que vigila macOS.
-        return false
-        #endif
+        guard !Self.isDevelopmentBuild else { return false }
         // Versiones anteriores usaban «abrir al iniciar sesión»: se pasa al agente, que además reabre.
         if SMAppService.mainApp.status == .enabled {
             try? SMAppService.mainApp.unregister()

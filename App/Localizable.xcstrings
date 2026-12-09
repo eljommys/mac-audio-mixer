@@ -81,6 +81,22 @@
         }
       }
     },
+    "Ajustar el retardo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjust delay"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustar el retardo"
+          }
+        }
+      }
+    },
     "Ajustes de sonido del sistema…": {
       "localizations": {
         "en": {
@@ -161,6 +177,22 @@
         }
       }
     },
+    "Cuánto tarda este dispositivo en sonar. La app retrasa los demás para que todos vayan a la par.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How long this device takes to play. The app delays the others so they all stay in sync."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuánto tarda este dispositivo en sonar. La app retrasa los demás para que todos vayan a la par."
+          }
+        }
+      }
+    },
     "El icono del mezclador está detrás de la cámara": {
       "localizations": {
         "en": {
@@ -221,6 +253,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entendido"
+          }
+        }
+      }
+    },
+    "La app le añade %lld ms para ir a la par con el más lento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app adds %lld ms so it stays in sync with the slowest device"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app le añade %lld ms para ir a la par con el más lento"
           }
         }
       }
@@ -477,6 +525,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restablecer al 100 %"
+          }
+        }
+      }
+    },
+    "Retardo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delay"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retardo"
+          }
+        }
+      }
+    },
+    "Retardo de este dispositivo en milisegundos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device's delay in milliseconds"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retardo de este dispositivo en milisegundos"
           }
         }
       }

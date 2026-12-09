@@ -140,7 +140,7 @@ VOLUMEN POR APP
 
 TUS DISPOSITIVOS DE SALIDA
 • Cambia de altavoces a auriculares con un clic.
-• Haz sonar varios dispositivos a la vez, sincronizados.
+• Haz sonar varios dispositivos a la vez, sincronizados, y compensa el retardo de los Bluetooth.
 • Volumen propio para cada dispositivo y un control general para todos.
 • Las teclas de volumen del teclado mueven todos los dispositivos activos.
 

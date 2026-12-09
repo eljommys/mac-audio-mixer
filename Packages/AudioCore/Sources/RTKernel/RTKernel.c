@@ -9,11 +9,14 @@
 #define MX_RAMP_SECONDS 0.030
 /// Por debajo de esta diferencia la rampa salta al valor final.
 #define MX_SNAP 1.0e-5f
+/// Fotogramas máximos por ciclo de E/S que admite la memoria de retardo.
+#define MX_MAX_CYCLE_FRAMES 16384u
 
 struct MXRenderState {
     // Escritos desde otros hilos, leídos en el hilo de audio.
     _Atomic uint32_t appGainTarget;
     _Atomic uint32_t deviceGainTarget[MX_MAX_DEVICES];
+    _Atomic uint32_t deviceDelayMs[MX_MAX_DEVICES];
 
     // Escritos en el hilo de audio, leídos desde otros hilos.
     _Atomic uint32_t peak;
@@ -24,7 +27,16 @@ struct MXRenderState {
     float appGain;
     float deviceGain[MX_MAX_DEVICES];
 
+    // Memoria circular con la señal de entrada, para retrasar cada dispositivo por separado.
+    // Se reserva en mx_configure (nunca en el hilo de audio).
+    float *ringLeft;
+    float *ringRight;
+    uint32_t ringMask;
+    uint32_t ringWrite;
+    uint32_t maxDelayFrames;
+
     // Fijados en mx_configure.
+    double sampleRate;
     float rampCoefficient;
     int32_t tapBufferCount;
     int32_t mapCount;
@@ -70,7 +82,16 @@ MXRenderState *mx_create(void) {
 }
 
 void mx_destroy(MXRenderState *state) {
+    if (state == NULL) return;
+    free(state->ringLeft);
+    free(state->ringRight);
     free(state);
+}
+
+static uint32_t next_power_of_two(uint32_t value) {
+    uint32_t power = 1;
+    while (power < value && power < (1u << 30)) power <<= 1;
+    return power;
 }
 
 void mx_configure(MXRenderState *state,
@@ -80,7 +101,27 @@ void mx_configure(MXRenderState *state,
                   int32_t mapCount) {
     if (state == NULL) return;
     if (sampleRate < 8000.0) sampleRate = 48000.0;
+    state->sampleRate = sampleRate;
     state->rampCoefficient = (float)(1.0 - exp(-1.0 / (sampleRate * MX_RAMP_SECONDS)));
+
+    // Memoria de retardo: el retardo máximo más un ciclo de E/S, redondeado a potencia de dos.
+    free(state->ringLeft);
+    free(state->ringRight);
+    state->maxDelayFrames = (uint32_t)(sampleRate * MX_MAX_DELAY_MS / 1000.0);
+    uint32_t capacity = next_power_of_two(state->maxDelayFrames + MX_MAX_CYCLE_FRAMES);
+    state->ringLeft = calloc(capacity, sizeof(float));
+    state->ringRight = calloc(capacity, sizeof(float));
+    if (state->ringLeft == NULL || state->ringRight == NULL) {
+        free(state->ringLeft);
+        free(state->ringRight);
+        state->ringLeft = NULL;
+        state->ringRight = NULL;
+        state->ringMask = 0;
+        state->maxDelayFrames = 0;
+    } else {
+        state->ringMask = capacity - 1;
+    }
+    state->ringWrite = 0;
     state->tapBufferCount = tapBufferCount < 1 ? 1 : tapBufferCount;
 
     if (mapCount > MX_MAX_OUTPUTS) mapCount = MX_MAX_OUTPUTS;
@@ -110,6 +151,13 @@ void mx_set_app_gain(MXRenderState *state, float gain) {
 void mx_set_device_gain(MXRenderState *state, int32_t device, float gain) {
     if (state == NULL || device < 0 || device >= MX_MAX_DEVICES) return;
     atomic_store_explicit(&state->deviceGainTarget[device], bits_from_float(clamp_gain(gain)), memory_order_relaxed);
+}
+
+void mx_set_device_delay_ms(MXRenderState *state, int32_t device, float milliseconds) {
+    if (state == NULL || device < 0 || device >= MX_MAX_DEVICES) return;
+    if (!(milliseconds >= 0.0f)) milliseconds = 0.0f;   // también atrapa NaN
+    if (milliseconds > MX_MAX_DELAY_MS) milliseconds = MX_MAX_DELAY_MS;
+    atomic_store_explicit(&state->deviceDelayMs[device], bits_from_float(milliseconds), memory_order_relaxed);
 }
 
 float mx_take_peak(MXRenderState *state) {
@@ -166,6 +214,19 @@ void mx_render(MXRenderState *state, const AudioBufferList *input, AudioBufferLi
         right = left + 1;   // Estéreo entrelazado.
     }
     if (frames == 0) return;
+    if (frames > MX_MAX_CYCLE_FRAMES) frames = MX_MAX_CYCLE_FRAMES;
+
+    // --- Guardar la entrada en la memoria de retardo. ---
+    const int hasRing = state->ringLeft != NULL && state->ringRight != NULL;
+    const uint32_t ringStart = state->ringWrite;
+    if (hasRing) {
+        const uint32_t mask = state->ringMask;
+        for (UInt32 f = 0; f < frames; f++) {
+            const uint32_t index = (ringStart + f) & mask;
+            state->ringLeft[index] = left[(size_t)f * leftStride];
+            state->ringRight[index] = right[(size_t)f * rightStride];
+        }
+    }
 
     const float coefficient = state->rampCoefficient;
     const float appTarget = float_from_bits(atomic_load_explicit(&state->appGainTarget, memory_order_relaxed));
@@ -220,12 +281,29 @@ void mx_render(MXRenderState *state, const AudioBufferList *input, AudioBufferLi
         float deviceGain = state->deviceGain[map.device];
         appGain = appStart;
 
+        // Retardo de este dispositivo, en fotogramas.
+        uint32_t delay = 0;
+        if (hasRing) {
+            const float delayMs =
+                float_from_bits(atomic_load_explicit(&state->deviceDelayMs[map.device], memory_order_relaxed));
+            delay = (uint32_t)(delayMs * (float)state->sampleRate / 1000.0f + 0.5f);
+            if (delay > state->maxDelayFrames) delay = state->maxDelayFrames;
+        }
+        const uint32_t mask = state->ringMask;
+
         for (UInt32 f = 0; f < outFrames; f++) {
             appGain = ramp_step(appGain, appTarget, coefficient);
             deviceGain = ramp_step(deviceGain, deviceTarget, coefficient);
             const float gain = appGain * deviceGain;
-            const float l = left[(size_t)f * leftStride];
-            const float r = right[(size_t)f * rightStride];
+            float l, r;
+            if (hasRing) {
+                const uint32_t index = (ringStart + f - delay) & mask;
+                l = state->ringLeft[index];
+                r = state->ringRight[index];
+            } else {
+                l = left[(size_t)f * leftStride];
+                r = right[(size_t)f * rightStride];
+            }
             float *frame = out + (size_t)f * channels;
             if (hasLeft) frame[map.leftChannel] = l * gain;
             if (hasRight) frame[map.rightChannel] = r * gain;
@@ -236,5 +314,6 @@ void mx_render(MXRenderState *state, const AudioBufferList *input, AudioBufferLi
 
     state->appGain = appEnd;
     for (int i = 0; i < MX_MAX_DEVICES; i++) state->deviceGain[i] = deviceEnd[i];
+    state->ringWrite = ringStart + frames;
     atomic_fetch_add_explicit(&state->framesRendered, frames, memory_order_relaxed);
 }

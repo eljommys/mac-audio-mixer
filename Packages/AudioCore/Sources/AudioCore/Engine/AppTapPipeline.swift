@@ -49,6 +49,7 @@ public final class AppTapPipeline {
     ///   - mutesOriginal: si es `false`, la app sigue sonando por su vía normal (solo se escucha el tap).
     ///   - appGain: ganancia inicial de la aplicación.
     ///   - deviceGains: ganancia inicial por software de cada dispositivo de `outputs`.
+    ///   - deviceDelaysMs: retardo que se añade a cada dispositivo de `outputs`, para sincronizarlos.
     public init(
         name: String,
         processObjects: [AudioObjectID],
@@ -56,7 +57,8 @@ public final class AppTapPipeline {
         waitsForAudio: Bool = false,
         mutesOriginal: Bool = true,
         appGain: Float = 1,
-        deviceGains: [Float] = []
+        deviceGains: [Float] = [],
+        deviceDelaysMs: [Float] = []
     ) throws {
         guard !outputs.isEmpty else { throw PipelineError.noOutputs }
         guard let state = mx_create() else { throw PipelineError.aggregateNotReady }
@@ -65,6 +67,9 @@ public final class AppTapPipeline {
         mx_set_app_gain(state, appGain)
         for (index, gain) in deviceGains.prefix(Int(MX_MAX_DEVICES)).enumerated() {
             mx_set_device_gain(state, Int32(index), gain)
+        }
+        for (index, delay) in deviceDelaysMs.prefix(Int(MX_MAX_DEVICES)).enumerated() {
+            mx_set_device_delay_ms(state, Int32(index), delay)
         }
         guard !processObjects.isEmpty else { throw PipelineError.noProcesses }
         self.name = name
@@ -125,6 +130,11 @@ public final class AppTapPipeline {
     /// Ganancia por software del dispositivo que ocupa la posición `index` en `outputs`.
     public func setDeviceGain(_ gain: Float, at index: Int) {
         mx_set_device_gain(state, Int32(index), gain)
+    }
+
+    /// Retardo que se añade al dispositivo que ocupa la posición `index` en `outputs`, en milisegundos.
+    public func setDeviceDelay(milliseconds: Float, at index: Int) {
+        mx_set_device_delay_ms(state, Int32(index), milliseconds)
     }
 
     /// Pico de salida desde la última lectura.

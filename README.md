@@ -46,6 +46,12 @@ Dos decisiones que conviene conocer:
 
 La primera vez que se cambia el volumen de una app, macOS pide permiso para acceder al audio del sistema. Antes de silenciar nada, Mixer comprueba que de verdad recibe sonido; si no lo recibe, avisa y deja todas las apps como estaban. El audio no se graba ni sale del equipo.
 
+## Sincronizar dispositivos con retardo
+
+Con varios dispositivos a la vez, cada uno activo muestra «Retardo»: cuánto tarda en sonar por sí mismo (unos altavoces Bluetooth pueden tardar 50 ms o más). Se escribe la cifra o se ajusta con las flechas. La app retrasa el resto lo justo para que todos lleguen a la vez que el más lento: con unos cascos de 2 ms, los altavoces del Mac (0 ms) y unos altavoces Bluetooth de 50 ms, añade 48 ms a los cascos, 50 ms a los altavoces del Mac y nada a los Bluetooth.
+
+El retardo se aplica en el núcleo de audio (`RTKernel`) con una memoria circular por app de hasta 2000 ms, reservada al montar la cadena y nunca en el hilo de audio. La cuenta está en `Volume/DelaySync.swift`. Las apps marcadas como «No tocar nunca» no pasan por el mezclador y no se retrasan.
+
 ## Siempre abierta
 
 La casilla «Mantener siempre abierto» registra un agente de macOS (`SMAppService.agent`, archivo `App/LaunchAgents/com.rackslabs.mixer.agent.plist`) que abre la app al iniciar sesión y la vuelve a abrir si se cierra por cualquier motivo: un fallo, otra app que la cierra o el sistema. La única forma de cerrarla del todo es «Salir del mezclador», que termina con código 0; cualquier otro cierre termina con 1 y macOS la reabre en segundos.
